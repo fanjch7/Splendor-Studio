@@ -1,27 +1,26 @@
-# Development roadmap
+# Roadmap
 
-## v0.1 · Offline study
+Splendor Study focuses on local two-player practice, model comparison and post-game review. It uses public upstream weights. Each release should work without a running inference server.
 
-- [x] Independent Manifest V3 extension with no host permissions
-- [x] Two open policies, shared legal decisions and blind-card redaction
-- [x] Daily position, first-choice tracking and local practice
-- [x] Validated v1 replay import/export, timeline and disagreement navigation
-- [x] Paired four-game comparison, bilingual UI and browser tests
+## v0.2.0 · Current
 
-## v0.2 · Rules and replay coverage
+- [x] Portable HTML and a Chromium Manifest V3 extension from one codebase. Local inference and bilingual controls.
+- [x] Six selectable policies from four projects, including SplendoRust and three DinoBoard checkpoints.
+- [x] List legal payments after discounts, allow discretionary gold substitutions and preview remaining tokens.
+- [x] Import Study v1/v2, two-player SplendoRust journals and completed single-view format-1 BGA frame archives. Preserve an original line while exploring a branch.
+- [x] Search by action, seat, round and step. Configure single-position and whole-game PUCT budgets separately, up to 512 simulations.
+- [x] Plot seat-adjusted estimates and flag candidate mistakes using matched samples. Expose gaps, sample counts and sampling error.
+- [x] Check packaged files, compare outputs with upstream references and run end-to-end browser tests.
 
-1. Add golden fixtures for discard, multiple nobles, empty piles and hidden reservations. Cross-check against both upstream encoders.
-2. Support discretionary gold payment with a versioned replay schema. Preserve v1 playback and distinguish unsupported actions in each adapter.
-3. Add a documented import format for completed external games. Validate move legality and strip private identifiers before saving.
+## Next checks
 
-## v0.3 · Engine adapters
+1. Validate on physical Intel and Apple silicon Macs, including local file opening, large-model startup, import/export and memory use.
+2. Expand format coverage with documented converters and synthetic edge cases for replay variants. Preserve the rule that a later reveal cannot repair earlier hidden information for analysis.
+3. Evaluate estimation error and calibration on a larger, independent sample. Report uncertainty by game. Check whether a flag survives changes in model and search budget.
+4. Profile full-game review and compare batching approaches at equal search budgets. Keep long jobs cancellable.
 
-1. Separate engine loading, action mapping, inference and capability reporting. Add SplendoRust after validating public checkpoint provenance, rule parity and WASM latency.
-2. Evaluate DinoBoard as an optional adapter. Require browser-compatible inference and a distinct label for search visit fractions.
-3. Measure latency and agreement on reproducible paired seeds. Publish sample sizes and uncertainty before drawing strength conclusions.
+## v0.1.0 · Original release
 
-## v0.4 · Review
+Independent Chromium extension, G10 and PPO adapters, daily practice, paired local matches and Study v1 records.
 
-1. Validate a value estimator on held-out games before exposing a win probability chart.
-2. Test alternative moves with paired continuations before assigning mistake labels.
-3. Add local puzzle collections, spaced repetition and a reproducible engine comparison report.
+See [building and verification](docs/BUILD.md) and [replay formats](docs/FORMATS.md).

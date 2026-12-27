@@ -1,4 +1,7 @@
 .cache/
+dist/
+.venv/
+.DS_Store
 extension/vendor/
 *.zip
 __pycache__/

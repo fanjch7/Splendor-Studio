@@ -1,0 +1,22 @@
+[package]
+name = "study-bridge"
+version = "0.2.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+splendor-core = { path = "../.cache/compat/crates/splendor-core" }
+splendor-agents = { path = "../.cache/compat/crates/splendor-agents", features = ["external-model-only"] }
+arrayvec = "=0.7.8"
+
+[features]
+reference = []
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,58 +1,171 @@
-const {chromium}=require('../.cache/node_modules/playwright-core');
-const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
-process.chdir(path.join(__dirname,'..'));
-async function test(){
-  const ext=path.resolve('extension');
-  const ctx=await chromium.launchPersistentContext('',{
-    executablePath: process.env.CHROMIUM,headless:true,channel:'chromium',
-    args:['--disable-extensions-except='+ext,'--load-extension='+ext]
-  });
+const { chromium, webkit } = require('../.cache/node_modules/playwright-core');
+const fs = require('node:fs'),
+  path = require('node:path'),
+  assert = require('node:assert/strict');
+process.chdir(path.join(__dirname, '..'));
+const pack = (...args) => [...args, ...Array(7 - args.length).fill(0)];
+const actions = [
+  [1, 10],
+  [0, 2],
+  [0, 0, 0, 2],
+  [0, 0, 2],
+  [0, 1, 0, 0, 1, 1],
+  [1, 5],
+  [3, 2],
+].map((a) => pack(...a));
+const record = {
+  schema: 'splendor-web-replay-v1',
+  engine: 'splendorust-v2',
+  players: 2,
+  seed: '42',
+  turns: 6,
+  revision: 7,
+  actions,
+};
+async function test() {
+  const ext = path.resolve(process.env.STUDY_EXT || 'extension');
+  const offline = process.env.STUDY_HTML;
+  const ctx = process.env.STUDY_WEBKIT
+    ? await webkit.launchPersistentContext('', { headless: true })
+    : await chromium.launchPersistentContext('', {
+        executablePath: process.env.CHROMIUM,
+        headless: true,
+        channel: 'chromium',
+        args: offline ? [] : ['--disable-extensions-except=' + ext, '--load-extension=' + ext],
+      });
+  const errors = [];
   try {
-    const worker=ctx.serviceWorkers()[0]||await ctx.waitForEvent('serviceworker',{timeout:10000});
-    const page=ctx.pages()[0]||await ctx.newPage();
-    page.setDefaultTimeout(12000);
-    page.on('pageerror',e=>console.error(e));
-    await page.goto(worker.url().replace('open.js','index.html'));
+    const worker = offline
+      ? null
+      : ctx.serviceWorkers()[0] || (await ctx.waitForEvent('serviceworker', { timeout: 12000 }));
+    const page = ctx.pages()[0] || (await ctx.newPage());
+    page.setDefaultTimeout(18000);
+    page.on('pageerror', (e) => {
+      errors.push(String(e));
+      console.error(e);
+    });
+    page.on('console', (e) => {
+      if (e.type() === 'error') console.error(e.text().slice(0, 300));
+    });
+    page.on('request', (r) => {
+      if (/^https?:/.test(r.url())) errors.push(r.url());
+    });
+    await page.setViewportSize({ width: 1380, height: 920 });
+    const click = (selector) => page.click(selector);
+    const load = async (raw) => {
+      await page.setInputFiles('#file', {
+        name: 'replay.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(raw)),
+      });
+      await page.waitForSelector('main:not([inert])');
+      if (await page.isVisible('#error')) throw Error(await page.innerText('#error'));
+    };
+    await page.goto(
+      offline
+        ? require('node:url').pathToFileURL(path.resolve(offline)).href
+        : worker.url().replace('open.js', 'index.html'),
+    );
     await page.waitForSelector('[data-id]');
-    const logits=await page.evaluate(async()=>Array.from(await (await import('./models.js')).predict(Float32Array.from({length:337},(_,i)=>i/336))));
-    const ref=JSON.parse(fs.readFileSync('.cache/reference.json','utf8'));
-    assert.equal(logits.length,76);
-    const err=Math.max(...logits.map((x,i)=>Math.abs(x-ref[i])));
-    assert(err<0.0002);
-    console.log('G10 max absolute error',err);
-    for(const id of ['#daily','[data-id]','#advance','#back','#next','#duel','[data-id="42"]','#advance']) await page.click(id);
-    await page.waitForSelector('#slider[max="2"]');
-    const download=page.waitForEvent('download');
-    await page.click('#save');
-    const file=await (await download).path();
-    assert.equal(JSON.parse(fs.readFileSync(file)).moves.length,2);
-    await page.setInputFiles('#file',file);
-    await page.waitForSelector('#back:disabled');
-    await page.click('#lang');
-    await page.click('#scan');
-    await page.getByText(/Different top moves/).waitFor();
-    await page.click('#arena');
-    await page.getByText(/paired deals/).waitFor({timeout:30000});
-    console.log('Game lengths',await page.evaluate(async()=>{
-          const {analyze,position,best}=await import('./models.js');
-          let hidden=position(1,[42]);
-          if(hidden.s.players[0].reserved[0]!==null||hidden.a.slice(229,241).some(Boolean)||hidden.b[232]!==1)throw Error('private card');
-          let lengths=[];
-          for(let seed=1;seed<=4;seed++){
-            const moves=[];
-            for(let k=0;k<250;k++){
-              const p=position(seed,moves);
-              if(!p.actions.length){lengths.push(k);break}
-              const r=await analyze(p);
-              for(let key of ['G10','PPO']){
-                if(Math.abs(Object.values(r[key]).reduce((a,b)=>a+b,0)-1)>1e-6) throw Error('probability');
-              }
-              moves.push(best(r[(p.s.current+seed)%2?'PPO':'G10']));
-            }
-          }
-          if(lengths.length!==4)throw Error('non-terminating match');
-          return lengths
-        }));
-  } finally {await ctx.close()}
+    assert.equal(await page.locator('#model option').count(), 6);
+    await click('#lang');
+    await load(record);
+    await click('#last');
+    assert.equal(await page.locator('[data-id]').count(), 3);
+    assert.match(await page.innerText('#choices'), /Keep/);
+    await click('[data-id="1"]');
+    await page.waitForSelector('#advance');
+    await click('#advance');
+    await click('#back');
+    await click('#show');
+    await page.waitForSelector('#advance');
+    await click('[data-id="0"]');
+    await click('#advance');
+    await click('#original');
+    assert.match(await page.innerText('#count'), /7 \/ 8/);
+    await click('#last');
+    const dl = page.waitForEvent('download');
+    await click('#save');
+    const saved = JSON.parse(fs.readFileSync(await (await dl).path()));
+    assert.deepEqual(saved.actions.at(-1), pack(5, 0, 0, 2));
+    await load(saved);
+    await click('#findMoves summary');
+    await page.fill('#query', 'P1 gold');
+    assert.equal(await page.locator('#matches button').count(), 1);
+    await page.press('#query', 'Enter');
+    assert.equal(await page.inputValue('#slider'), '7');
+    await page.selectOption('#samples', '4');
+    await click('#scan');
+    await page.waitForSelector('svg rect');
+    await click('#flip');
+    await page.locator('svg rect').nth(2).click();
+    await page.waitForSelector('#advance');
+    await page.screenshot({ path: '.cache/review.png', fullPage: true });
+    await click('#closeReport');
+    for (const model of ['Rust', 'Dino', 'KLENT', 'DinoPPO', 'PPO', 'G10']) {
+      await page.selectOption('#model', model);
+      await page.selectOption('#budget', '16');
+      await click('#show');
+      await page.waitForSelector('#advance');
+      assert.match(await page.innerText('#hint'), /16 simulations/);
+      console.log(model, await page.locator('.columns>div:first-child').innerText());
+    }
+    await page.screenshot({ path: '.cache/analysis.png', fullPage: true });
+    await page.selectOption('#budget', '512');
+    await click('#arena');
+    await click('#cancel');
+    await page.waitForSelector('main:not([inert])');
+    await page.selectOption('#budget', '0');
+    await page.selectOption('#other', 'PPO');
+    await click('#arena');
+    await page.waitForSelector('[data-game]', { timeout: 50000 });
+    assert.equal(await page.locator('[data-game]').count(), 4);
+    await click('[data-game="0"]');
+    await click('#last');
+    await page.waitForSelector('#reviewEnd');
+    const demo = page.waitForEvent('download');
+    await click('#save');
+    const journal = JSON.parse(fs.readFileSync(await (await demo).path()));
+    assert.equal(journal.schema, 'splendor-study-v2');
+    fs.writeFileSync('.cache/demo.json', JSON.stringify(journal, null, 2) + '\n');
+    await page.selectOption('#model', 'Dino');
+    await page.selectOption('#other', 'Rust');
+    await page.selectOption('#budget', '64');
+    await click('#reviewEnd');
+    await page.waitForSelector('svg rect', { timeout: 90000 });
+    await page.locator('svg rect').nth(10).click();
+    await page.waitForSelector('#advance');
+    await click('#lang');
+    await page.waitForSelector('#advance');
+    await page.screenshot({ path: '.cache/demo-zh.png', fullPage: true });
+    await click('#lang');
+    await page.selectOption('#model', 'G10');
+    await page.selectOption('#budget', '0');
+    await click('#daily');
+    await page.waitForSelector('main:not([inert])');
+    assert(Number(await page.inputValue('#slider')) >= 12);
+    await page.selectOption('#seat', '1');
+    await click('#duel');
+    await page.waitForSelector('#slider[max="1"]');
+    await page.locator('[data-id]').first().click();
+    await click('#advance');
+    await page.waitForSelector('#slider[max="3"]');
+    await load({ version: 1, seed: 1, moves: [42, 30, 15] });
+    await page.getByText(/Study v1/).waitFor();
+    await page.setViewportSize({ width: 390, height: 840 });
+    await click('#show');
+    await page.waitForSelector('#advance');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await page.screenshot({ path: '.cache/small.png', fullPage: true });
+    assert.deepEqual(errors, []);
+    console.log(
+      'Smoke passed: payments, review, branches, 6 policies, 16 simulations, stop, paired matches, drill, second seat, v1, narrow viewport',
+    );
+  } finally {
+    await ctx.close();
+  }
 }
-test().catch(e=>{console.error(e);process.exitCode=1});
+test().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

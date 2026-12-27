@@ -1,18 +1,102 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Splendor Study</title><link rel="stylesheet" href="style.css">
-<header><strong><i>◆</i> Splendor Study</strong><span id="stats"></span><button id="lang">English</button></header>
-<main>
-<nav><button id="daily"></button><button id="new"></button><button id="duel"></button>
-<select id="rival"><option>G10</option><option>PPO</option></select>
-<button id="save"></button><button id="load"></button><input type="file" hidden id="file" accept=".json"></nav>
-<div id="status" role="status">Loading local models…</div>
-<section>
-<article><div id="board"></div><footer><button id="back">←</button><input id="slider" type="range" min="0" value="0" max="0"><button id="next">→</button><span id="count"></span></footer>
-<div id="history"></div>
-<footer><button id="scan"></button><button id="arena"></button></footer>
-<div id="summary" aria-live="polite"></div></article>
-<aside><div id="hint"></div><div id="choices"></div></aside>
-</section>
-<small id="note"></small>
-</main><script type="module" src="app.js"></script></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Splendor Study</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand"><span class="mark" aria-hidden="true">◆</span>Splendor Study</div>
+        <span class="chip" id="offline">OFFLINE · 0.2</span>
+        <div class="grow"></div>
+        <button id="load" data-i="load"></button>
+        <button id="save" data-i="save"></button>
+        <button id="lang">English</button>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div class="bar">
+        <div class="cluster">
+          <button id="new" data-i="new"></button><button id="daily" data-i="daily"></button>
+          <button id="duel" data-i="duel"></button
+          ><select id="seat"></select>
+        </div>
+        <div class="cluster">
+          <button id="scan" class="primary" data-i="scan"></button>
+          <button id="arena" data-i="arena"></button>
+          <button id="help" data-i="help"></button>
+        </div>
+      </div>
+      <div id="settings" class="panel">
+        <label
+          ><span data-i="primary"></span
+          ><select id="model"></select
+        ></label>
+        <label
+          ><span data-i="compare"></span
+          ><select id="other"></select
+        ></label>
+        <label
+          ><span data-i="search"></span
+          ><select id="budget"></select
+        ></label>
+        <label
+          ><span data-i="reviewDepth"></span
+          ><select id="depth"></select
+        ></label>
+        <label
+          ><span data-i="samples"></span
+          ><select id="samples"></select
+        ></label>
+        <div id="stats"></div>
+      </div>
+      <div class="statusline">
+        <span role="status" id="status">Loading…</span
+        ><button id="original" hidden data-i="original"></button>
+      </div>
+      <section id="report" class="panel" hidden></section>
+      <div class="workspace">
+        <article class="panel">
+          <div class="timeline">
+            <button id="first" aria-label="First">⇤</button>
+            <button id="back" aria-label="Previous">←</button>
+            <input id="slider" type="range" min="0" value="0" max="0" aria-label="Replay" />
+            <button id="next" aria-label="Next">→</button>
+            <button id="last" aria-label="Last">⇥</button>
+            <output id="count"></output>
+          </div>
+          <div id="history"></div>
+          <details id="findMoves" hidden>
+            <summary data-i="find"></summary>
+            <div class="cluster">
+              <input type="search" id="query" maxlength="80" autocomplete="off" />
+              <small id="found" role="status"></small>
+            </div>
+            <div id="matches"></div>
+          </details>
+          <div id="board"></div>
+        </article>
+        <aside class="panel">
+          <div id="hint"></div>
+          <div id="choices"></div>
+          <div id="decision"></div>
+        </aside>
+      </div>
+      <footer id="note"></footer>
+    </main>
+    <div id="busy" hidden>
+      <span id="progress" role="status"></span><progress id="meter"></progress
+      ><button id="cancel" data-i="cancel"></button>
+    </div>
+    <div id="error" role="alert" hidden><span></span><button id="dismiss">×</button></div>
+    <input type="file" hidden id="file" accept=".json,application/json" />
+    <dialog id="guide">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div id="instructions"></div>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
