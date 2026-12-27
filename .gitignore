@@ -1,0 +1,4 @@
+.cache/
+extension/vendor/
+*.zip
+__pycache__/

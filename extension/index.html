@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splendor Study</title><link rel="stylesheet" href="style.css">
+<header><strong><i>◆</i> Splendor Study</strong><span id="stats"></span><button id="lang">English</button></header>
+<main>
+<nav><button id="daily"></button><button id="new"></button><button id="duel"></button>
+<select id="rival"><option>G10</option><option>PPO</option></select>
+<button id="save"></button><button id="load"></button><input type="file" hidden id="file" accept=".json"></nav>
+<div id="status" role="status">Loading local models…</div>
+<section>
+<article><div id="board"></div><footer><button id="back">←</button><input id="slider" type="range" min="0" value="0" max="0"><button id="next">→</button><span id="count"></span></footer>
+<div id="history"></div>
+<footer><button id="scan"></button><button id="arena"></button></footer>
+<div id="summary" aria-live="polite"></div></article>
+<aside><div id="hint"></div><div id="choices"></div></aside>
+</section>
+<small id="note"></small>
+</main><script type="module" src="app.js"></script></html>
