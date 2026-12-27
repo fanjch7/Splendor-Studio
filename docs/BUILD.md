@@ -53,6 +53,12 @@ node tests/benchmark.cjs
 - `tests/verify.cjs` compares Rust browser inference against the corresponding native network on eight observations. It also compares 76 G10 logits with a fixed PyTorch input. `tests/dino_reference.py` checks the expanded Token model against the upstream attention operator on the same eight input tensors. These comparisons isolate network conversion. They do not establish full equivalence of every encoder, rules engine or search setting.
 - `STUDY_PAIRS=24` selects 24 paired openings for `tests/benchmark.cjs`. This is a reproducibility and integration test. The 48 games use raw policies. The six separate 512-simulation checks each repeat one opening. The four games in the user interface are intended as a short demonstration.
 
+### v0.2.1 verification notes
+
+The packaged Edge extension and portable Chrome and WebKit pages passed the browser tests on Windows. These checks include selecting a card without committing a move, choosing between purchase and reservation, expanding the five-row comparison, displaying exact search statistics, toggling color names, navigating the review chart and completing an optional payment. The rules suite again covered 256 games. Physical Mac testing is pending.
+
+The layout check covered 18 viewport sizes from 320 to 1440 pixels wide. It checked horizontal overflow, price and gem overlap, bank and noble placement, and space for the five highlighted moves across 108 combinations of viewport and interface state. The [board](board.png) and [review](review.png) images use the included example game.
+
 ### v0.2.0 verification notes
 
 The Windows verification run completed 256 randomized games, 27,237 decision steps and all eight action types. It covered 88 positions with optional payments and 50 positions allowing at least two gold tokens. In the network checks the maximum absolute errors were 0.0000129 for SplendoRust, 0.0000043 for DinoBoard Token and 0.0000034 for G10. Both packaged distributions passed the interactive smoke tests in their respective test browsers. Chrome and WebKit were tested on Windows with the standalone page, Edge with the unpacked extension. No physical Mac result is claimed.

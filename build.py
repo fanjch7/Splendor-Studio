@@ -127,6 +127,7 @@ client = [
     "style.css",
     "manifest.json",
     "app.js",
+    "art.js",
     "archive.js",
     "models.js",
     "open.js",

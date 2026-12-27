@@ -69,7 +69,36 @@ async function test() {
     await page.waitForSelector('[data-id]');
     assert.equal(await page.locator('#model option').count(), 6);
     await click('#lang');
+    await click('#settings summary');
+    await click('#colorNames');
+    assert(await page.isVisible('.price .hue'));
+    await click('#colorNames');
+    await page.keyboard.press('Escape');
+    await click('[data-tab="2"]');
+    assert.equal(await page.locator('#choices button').count(), 15);
+    await click('[data-tab="0"]');
+    assert.equal(await page.locator('#choices button').count(), 15);
+    await page.locator('[data-slot="0"]').click();
+    await page.waitForSelector('#advance');
+    assert.equal(await page.inputValue('#slider'), '0');
+    assert.equal(await page.locator('#choices .row.selected').count(), 1);
+    assert.equal(await page.locator('#choices button').count(), 5);
+    await click('#expand');
+    assert.equal(await page.locator('#choices button').count(), 30);
+    await click('#expand');
+    await click('#moreInfo');
+    assert.equal(await page.locator('#detailContent tbody tr').count(), 30);
+    await page.keyboard.press('Escape');
+    await click('#help');
+    await page.waitForSelector('#guide[open]');
+    await page.keyboard.press('Escape');
     await load(record);
+    await click('#last');
+    await click('#back');
+    await click('[data-slot="2"]');
+    assert.equal(await page.locator('#cardMenu button').count(), 2);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#cardMenu').count(), 0);
     await click('#last');
     assert.equal(await page.locator('[data-id]').count(), 3);
     assert.match(await page.innerText('#choices'), /Keep/);
@@ -94,11 +123,13 @@ async function test() {
     assert.equal(await page.locator('#matches button').count(), 1);
     await page.press('#query', 'Enter');
     assert.equal(await page.inputValue('#slider'), '7');
+    await click('#settings summary');
     await page.selectOption('#samples', '4');
+    await click('#settings summary');
     await click('#scan');
-    await page.waitForSelector('svg rect');
+    await page.waitForSelector('.chart rect');
     await click('#flip');
-    await page.locator('svg rect').nth(2).click();
+    await page.locator('.chart rect').nth(2).click();
     await page.waitForSelector('#advance');
     await page.screenshot({ path: '.cache/review.png', fullPage: true });
     await click('#closeReport');
@@ -108,15 +139,17 @@ async function test() {
       await click('#show');
       await page.waitForSelector('#advance');
       assert.match(await page.innerText('#hint'), /16 simulations/);
-      console.log(model, await page.locator('.columns>div:first-child').innerText());
+      console.log(model, await page.locator('.mainModel.model').getAttribute('title'));
     }
     await page.screenshot({ path: '.cache/analysis.png', fullPage: true });
     await page.selectOption('#budget', '512');
+    await click('#playMenu summary');
     await click('#arena');
     await click('#cancel');
     await page.waitForSelector('main:not([inert])');
     await page.selectOption('#budget', '0');
     await page.selectOption('#other', 'PPO');
+    await click('#playMenu summary');
     await click('#arena');
     await page.waitForSelector('[data-game]', { timeout: 50000 });
     assert.equal(await page.locator('[data-game]').count(), 4);
@@ -132,8 +165,11 @@ async function test() {
     await page.selectOption('#other', 'Rust');
     await page.selectOption('#budget', '64');
     await click('#reviewEnd');
-    await page.waitForSelector('svg rect', { timeout: 90000 });
-    await page.locator('svg rect').nth(10).click();
+    await page.waitForSelector('.chart rect', { timeout: 90000 });
+    await click('#issuesMenu summary');
+    assert(await page.isVisible('.issues'));
+    await page.keyboard.press('Escape');
+    await page.locator('.chart rect').nth(10).click();
     await page.waitForSelector('#advance');
     await click('#lang');
     await page.waitForSelector('#advance');
@@ -141,9 +177,11 @@ async function test() {
     await click('#lang');
     await page.selectOption('#model', 'G10');
     await page.selectOption('#budget', '0');
+    await click('#playMenu summary');
     await click('#daily');
     await page.waitForSelector('main:not([inert])');
     assert(Number(await page.inputValue('#slider')) >= 12);
+    await click('#playMenu summary');
     await page.selectOption('#seat', '1');
     await click('#duel');
     await page.waitForSelector('#slider[max="1"]');
@@ -151,7 +189,7 @@ async function test() {
     await click('#advance');
     await page.waitForSelector('#slider[max="3"]');
     await load({ version: 1, seed: 1, moves: [42, 30, 15] });
-    await page.getByText(/Study v1/).waitFor();
+    assert.match(await page.textContent('#source'), /Study v1/);
     await page.setViewportSize({ width: 390, height: 840 });
     await click('#show');
     await page.waitForSelector('#advance');
@@ -159,7 +197,7 @@ async function test() {
     await page.screenshot({ path: '.cache/small.png', fullPage: true });
     assert.deepEqual(errors, []);
     console.log(
-      'Smoke passed: payments, review, branches, 6 policies, 16 simulations, stop, paired matches, drill, second seat, v1, narrow viewport',
+      'Smoke passed: card selection, move tabs, color toggle, details, compact chart, payments, review, branches, 6 policies, 16 simulations, stop, paired matches, drill, second seat, v1, narrow viewport',
     );
   } finally {
     await ctx.close();

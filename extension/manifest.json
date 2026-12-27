@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Splendor Study",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Offline two-player study, six policies, public-information search and replay review. Includes SplendoRust, DinoBoard and Puffer.",
   "action": { "default_title": "Open Splendor Study" },
   "background": { "service_worker": "open.js" },

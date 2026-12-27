@@ -7,95 +7,135 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div id="art" aria-hidden="true"></div>
     <header>
       <div class="wrap top">
-        <div class="brand"><span class="mark" aria-hidden="true">◆</span>Splendor Study</div>
-        <span class="chip" id="offline">OFFLINE · 0.2</span>
+        <div class="brand" aria-label="Splendor Study">
+          <span id="logo"></span>Splendor<em>Study</em>
+        </div>
         <div class="grow"></div>
-        <button id="load" data-i="load"></button>
-        <button id="save" data-i="save"></button>
-        <button id="lang">English</button>
+        <button id="original" hidden class="ghost" data-icon="undo" data-title="original">
+          <span data-i="original"></span>
+        </button>
+        <details class="menu" id="playMenu">
+          <summary class="ghost" data-icon="plus" data-title="start">
+            <span data-i="start"></span><i data-icon="down"></i>
+          </summary>
+          <div class="popover startMenu">
+            <button id="new" data-icon="layers"><span data-i="new"></span></button>
+            <button id="daily" data-icon="sun"><span data-i="daily"></span></button>
+            <hr />
+            <label class="setting"
+              ><span data-i="seat"></span
+              ><select id="seat"></select
+            ></label>
+            <button id="duel" data-icon="players"><span data-i="duel"></span></button>
+            <button id="arena" data-icon="trophy"><span data-i="arena"></span></button>
+          </div>
+        </details>
+        <button id="load" class="ghost" data-icon="import" data-title="load">
+          <span data-i="load"></span>
+        </button>
+        <button id="save" class="iconBtn" data-icon="export" data-title="save"></button>
+        <button id="playNow" class="primary" data-icon="players"><span data-i="duel"></span></button>
+        <button id="scan" hidden class="primary" data-icon="chart"><span data-i="scan"></span></button>
+        <div class="separator"></div>
+        <button id="lang" class="iconBtn">EN</button>
+        <button id="help" class="iconBtn" data-icon="help" data-title="help"></button>
       </div>
     </header>
     <main class="wrap" id="main">
-      <div class="bar">
-        <div class="cluster">
-          <button id="new" data-i="new"></button><button id="daily" data-i="daily"></button>
-          <button id="duel" data-i="duel"></button
-          ><select id="seat"></select>
-        </div>
-        <div class="cluster">
-          <button id="scan" class="primary" data-i="scan"></button>
-          <button id="arena" data-i="arena"></button>
-          <button id="help" data-i="help"></button>
-        </div>
-      </div>
-      <div id="settings" class="panel">
-        <label
-          ><span data-i="primary"></span
-          ><select id="model"></select
-        ></label>
-        <label
-          ><span data-i="compare"></span
-          ><select id="other"></select
-        ></label>
-        <label
-          ><span data-i="search"></span
-          ><select id="budget"></select
-        ></label>
-        <label
-          ><span data-i="reviewDepth"></span
-          ><select id="depth"></select
-        ></label>
-        <label
-          ><span data-i="samples"></span
-          ><select id="samples"></select
-        ></label>
-        <div id="stats"></div>
-      </div>
-      <div class="statusline">
-        <span role="status" id="status">Loading…</span
-        ><button id="original" hidden data-i="original"></button>
-      </div>
-      <section id="report" class="panel" hidden></section>
+      <section id="report" hidden></section>
       <div class="workspace">
-        <article class="panel">
-          <div class="timeline">
-            <button id="first" aria-label="First">⇤</button>
-            <button id="back" aria-label="Previous">←</button>
-            <input id="slider" type="range" min="0" value="0" max="0" aria-label="Replay" />
-            <button id="next" aria-label="Next">→</button>
-            <button id="last" aria-label="Last">⇥</button>
-            <output id="count"></output>
-          </div>
-          <div id="history"></div>
-          <details id="findMoves" hidden>
-            <summary data-i="find"></summary>
-            <div class="cluster">
-              <input type="search" id="query" maxlength="80" autocomplete="off" />
-              <small id="found" role="status"></small>
-            </div>
-            <div id="matches"></div>
-          </details>
+        <article class="table">
           <div id="board"></div>
+          <div id="navigation" hidden>
+            <div class="timeline">
+              <button id="first" class="iconBtn" data-icon="first" data-title="first"></button>
+              <button id="back" class="iconBtn" data-icon="left" data-title="back"></button>
+              <input id="slider" type="range" min="0" value="0" max="0" data-title="timeline" />
+              <button id="next" class="iconBtn" data-icon="right" data-title="next"></button>
+              <button id="last" class="iconBtn" data-icon="last" data-title="last"></button>
+              <output id="count"></output>
+              <details id="findMoves" class="menu">
+                <summary class="iconBtn" data-icon="search" data-title="find"></summary>
+                <div class="popover">
+                  <div class="searchLine">
+                    <input type="search" id="query" maxlength="80" autocomplete="off" /><small
+                      id="found"
+                      role="status"
+                    ></small>
+                  </div>
+                  <div id="matches"></div>
+                </div>
+              </details>
+            </div>
+            <div id="history"></div>
+          </div>
         </article>
-        <aside class="panel">
+        <aside id="analysis" class="panel">
+          <div class="asideTop">
+            <div id="status" role="status">…</div>
+            <div class="grow"></div>
+            <label class="depthSelect" data-icon="branch">
+              <select id="budget" data-title="search"></select
+              ><i data-icon="down"></i>
+            </label>
+            <details id="settings" class="menu">
+              <summary data-icon="settings" data-title="settings" class="iconBtn"></summary>
+              <div class="popover">
+                <h3 data-i="settings"></h3>
+                <label class="setting"
+                  ><span data-i="reviewDepth"></span
+                  ><select id="depth"></select
+                ></label>
+                <label class="setting"
+                  ><span data-i="samples"></span
+                  ><select id="samples"></select
+                ></label>
+                <label class="setting"
+                  ><span data-i="colorNames"></span><input type="checkbox" id="colorNames"
+                /></label>
+                <hr />
+                <small id="stats"></small><small id="source"></small>
+              </div>
+            </details>
+          </div>
+          <div class="modelGrid">
+            <label class="model mainModel">
+              <i class="tag"></i><span class="modelName"></span
+              ><select id="model" data-title="primary"></select
+              ><i data-icon="down"></i>
+              <div class="estimate" id="estimate1"></div>
+            </label>
+            <label class="model comparison">
+              <i class="tag"></i><span class="modelName"></span
+              ><select id="other" data-title="compare"></select
+              ><i data-icon="down"></i>
+              <div class="estimate" id="estimate2"></div>
+            </label>
+          </div>
           <div id="hint"></div>
           <div id="choices"></div>
           <div id="decision"></div>
         </aside>
       </div>
-      <footer id="note"></footer>
     </main>
     <div id="busy" hidden>
       <span id="progress" role="status"></span><progress id="meter"></progress
       ><button id="cancel" data-i="cancel"></button>
     </div>
-    <div id="error" role="alert" hidden><span></span><button id="dismiss">×</button></div>
+    <div id="error" role="alert" hidden>
+      <span></span><button id="dismiss" data-icon="close" data-title="close"></button>
+    </div>
     <input type="file" hidden id="file" accept=".json,application/json" />
     <dialog id="guide">
-      <form method="dialog"><button aria-label="Close">×</button></form>
+      <form method="dialog"><button class="iconBtn" data-title="close" data-icon="close"></button></form>
       <div id="instructions"></div>
+    </dialog>
+    <dialog id="details">
+      <form method="dialog"><button class="iconBtn" data-title="close" data-icon="close"></button></form>
+      <div id="detailContent"></div>
     </dialog>
     <script type="module" src="app.js"></script>
   </body>

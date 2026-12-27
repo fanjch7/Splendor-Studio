@@ -2,7 +2,14 @@
 
 Splendor Study focuses on local two-player practice, model comparison and post-game review. It uses public upstream weights. Each release should work without a running inference server.
 
-## v0.2.0 · Current
+## v0.2.1 · Board and review
+
+- [x] Select cards on the board, browse actions by type and optionally display color names.
+- [x] Compare key moves side by side with the full ranking and search statistics available on demand.
+- [x] Compact review chart with seat selection, a flag menu and direct jumps.
+- [x] Responsive desktop and narrow-screen layouts with local vector artwork.
+
+## v0.2.0 · Engines and records
 
 - [x] Portable HTML and a Chromium Manifest V3 extension from one codebase. Local inference and bilingual controls.
 - [x] Six selectable policies from four projects, including SplendoRust and three DinoBoard checkpoints.

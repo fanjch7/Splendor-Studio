@@ -7,9 +7,11 @@
 ## 第一次使用
 
 1. **推荐便携版**。下载并解压，用桌面 Chrome 或 Edge 打开 `Splendor-Study.html`。模型已包含在文件中，可以断网运行。无需 Python、GPU、账号或服务器。
-2. 把同目录的 `example.json` 拖进页面，点击 **全局复盘**。橙点表示值得回看的回合，点击曲线或下方比较卡可以定位到原局面。点击 **切换视角** 可在 P1 和 P2 之间切换。
-3. 先用 **快速复盘** 看整局，在关键位置把 **每步搜索** 调到 64 或 512，再点 **直接看分析**。点击其他行动可以比较后果，选择 **从此处分支** 可以改走，**返回原记录** 会还原导入的棋谱。
-4. 想自己打牌时，选择 **与主模型对练** 和先后手。买牌时可以保留黄金，也可以用黄金替代已有的彩色筹码。界面同时列出每种付法和剩余筹码。仅有一种合法付法时自动结算。
+2. 把同目录的 `example.json` 拖进页面，点 **全局复盘**。曲线上的橙点可以跳到疑似失误的那一步。点击左侧的 P1 / P2 切换视角，右侧的旗帜打开比较列表。
+3. 打开 **新对局** 选择练习方式。直接点牌面，或在 **拿筹、购买、预留** 里选一步。选中后可以对照模型，点 **确认这一步** 才会落子。可选黄金支付时，界面会显示每种付法和剩余筹码。
+4. 点 **查看分析** 可以直接看建议。默认显示五个重点候选，包含两个模型的首选和能还原的实战招。点 **全部** 展开其余行动。点 **从此处分支** 可以换个走法，**返回原局** 恢复原记录。
+
+**[读牌桌](docs/board.png)**　圆形是筹码，方形是永久折扣。卡牌左上角显示分数，右上角显示奖励宝石，下方是价格。★ 为总分，王冠为贵族。需要色名时，在分析面板右上角的设置中开启。
 
 **插件版**　解压 `splendor-study.zip`，在 `chrome://extensions` 或 `edge://extensions` 开启开发者模式，点击「加载已解压的扩展程序」，选择含 `manifest.json` 的目录。点击工具栏图标打开独立页面。GitHub 自动提供的 Source code 包需要自行构建。
 
@@ -34,8 +36,8 @@
 
 ## 怎么看分析
 
-- **两种搜索**　「查找历史行动」可以输入 `黄金`、`P2 购买`、轮数或 `#13`。模型搜索可选仅策略、16、64、128、256、512 次。单步分析与整局复盘分别设置，耗时任务可以点击「停止」。
-- **行动占比**　仅策略时，括号里是该模型给合法行动分配的概率。搜索时显示根节点访问占比，下方列出访问次数和该行动的平均估值。未搜索过的行动用横线表示估值。占比和获胜概率是两个不同的量。
+- **两种搜索**　点击进度条旁的放大镜，输入 `黄金`、`P2 购买`、轮数或 `#13`。模型搜索可选仅策略、16、64、128、256、512 次。单步次数在分析面板顶部选择，整局复盘和分支采样在右上角设置中调整。
+- **行动占比**　绿条与蓝条分别对应主模型和对照模型。仅策略模式显示行动概率，搜索模式显示访问占比。点占比旁的 ⓘ 查看每一招的次数、估值和推理耗时。横线表示未搜索过该招。
 - **估计胜率**　把当时行动方可见信息得到的估值换算到选定座位。每个点使用当时可用的信息，终局按真实结果结算，平局计一半。曲线未经实战校准。信息不够时留空。
 - **疑似失误**　实战招和建议招分别在相同的 4、8、16 或 32 组未知牌样本中完成当前回合，再评估下一个局面。建议招平均多出至少 8 个百分点且超过两倍采样标准误时标橙。模型偏差不包含在标准误内。建议用更高搜索量或另一模型复查。
 - **历史记录**　支持本工具 v1/v2、SplendoRust 双人网页或命令行记录，以及指定的已结束 BGA 单视角快照 JSON。不能直接打开对局网址、截图或纯文字日志。详见[导入格式和限制](docs/FORMATS.md)。
@@ -44,8 +46,8 @@
 
 Offline practice and post-game analysis for classic two-player Splendor. Six policies, side-by-side search, optional gold payments, replay branches and estimated win curves. A Chinese and English interface runs on your computer.
 
-1. Download the [portable ZIP](https://github.com/fanjch7/Splendor-Study/releases/latest/download/splendor-study-portable.zip), extract it and open **Splendor-Study.html** in desktop Chrome or Edge. Click **English**. Windows has been tested. The same package targets macOS, pending a physical Mac check.
-2. Drag **example.json** onto the page and select **Review game**. Click a chart point or a comparison card. Start with a fast review and try 64 or 512 simulations on individual positions. You can branch from a past move and return to the original game.
+1. Download the [portable ZIP](https://github.com/fanjch7/Splendor-Study/releases/latest/download/splendor-study-portable.zip), extract it and open **Splendor-Study.html** in desktop Chrome or Edge. Click **EN**. Windows has been tested. The same package targets macOS, pending a physical Mac check.
+2. Drag **example.json** onto the page and select **Review game**. Select a chart point or open the flag menu. Click a card or choose a move in the action panel. Open **All** for the remaining moves and the info icon for precise visit counts. Start with a fast review and try 64 or 512 simulations on individual positions. You can branch from a past move and return to the original game.
 3. For the [extension ZIP](https://github.com/fanjch7/Splendor-Study/releases/latest/download/splendor-study.zip), enable developer mode in your Chromium extensions page and load the extracted folder. Open the app from the toolbar.
 
 Policy-only mode shows legal-action probabilities. Search shows visit shares. The common public-information PUCT driver differs from the upstream engines. The chart uses uncalibrated model estimates. Orange markers flag potentially costly decisions after matched samples of the unseen cards. Review markers are a starting point for investigation.

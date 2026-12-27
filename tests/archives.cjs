@@ -25,12 +25,14 @@ async function run() {
     await page.goto(sw.url().replace('open.js', 'index.html'));
     await page.waitForSelector('[data-id]');
     await page.click('#lang');
+    await page.click('#settings summary');
     await page.selectOption('#samples', '4');
+    await page.click('#settings summary');
     for (const file of files) {
       await page.setInputFiles('#file', file);
       await page.waitForSelector('main:not([inert])');
       if (await page.isVisible('#error')) throw Error(await page.innerText('#error'));
-      assert.match(await page.innerText('#status'), /format 1/);
+      assert.match(await page.textContent('#source'), /format 1/);
       assert(await page.isDisabled('#save'));
       await page.click('#last');
       await page.waitForSelector('#reviewEnd');
@@ -38,18 +40,19 @@ async function run() {
       await page.click('#reviewEnd');
       await page.waitForSelector('main:not([inert])', { timeout: 180000 });
       if (await page.isVisible('#error')) throw Error(await page.innerText('#error'));
-      const points = await page.locator('svg circle').count();
-      const gaps = (await page.locator('svg rect').count()) - points;
+      const points = await page.locator('.chart circle:not(.now)').count();
+      const gaps = (await page.locator('.chart rect').count()) - points;
       const comparisons = await page.locator('.issues button').count();
       assert(points > 10);
       assert(comparisons > 0);
       console.log({ frames: steps + 1, points, gaps, comparisons });
+      await page.click('#issuesMenu summary');
       await page.locator('.issues button').first().click();
       await page.waitForSelector('#advance');
       await page.click('#advance');
       await page.waitForSelector('#original');
       await page.click('#original');
-      assert.equal(await page.locator('svg circle').count(), points);
+      assert.equal(await page.locator('.chart circle:not(.now)').count(), points);
     }
     assert.deepEqual(errors, []);
   } finally {
