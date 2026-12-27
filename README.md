@@ -1,19 +1,21 @@
-# Splendor Study
+<h1><img src="extension/mark.svg" alt="" width="39" align="absmiddle" /> Splendor Studio</h1>
 
-经典双人《璀璨宝石》的离线练习与复盘工具。先自己选一步，再比较两套开源模型。可以下完整对局，也可以从历史记录里挑一步，换个走法继续试。
+经典双人《璀璨宝石》的开源离线练习与复盘工具。先自己选一步，再比较两套开源模型。可以下完整对局，也可以从历史记录里挑一步，换个走法继续试。
 
-**[下载便携版 · Windows / macOS](https://github.com/fanjch7/Splendor-Study/releases/latest/download/splendor-study-portable.zip)**　·　[下载 Chrome / Edge 插件](https://github.com/fanjch7/Splendor-Study/releases/latest/download/splendor-study.zip)　·　[English](#english)　·　[版本说明](https://github.com/fanjch7/Splendor-Study/releases/latest)
+**[下载便携版 · Windows / macOS](https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio-portable.zip)**　·　[下载 Chrome / Edge 插件](https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio.zip)　·　[English](#english)　·　[版本说明](https://github.com/fanjch7/Splendor-Studio/releases/latest)
 
 ## 第一次使用
 
-1. **推荐便携版**。下载并解压，用桌面 Chrome 或 Edge 打开 `Splendor-Study.html`。模型已包含在文件中，可以断网运行。无需 Python、GPU、账号或服务器。
+1. **推荐便携版**。下载并解压，用桌面 Chrome 或 Edge 打开 `Splendor-Studio.html`。模型已包含在文件中，可以断网运行。无需 Python、GPU、账号或服务器。
 2. 把同目录的 `example.json` 拖进页面，点 **全局复盘**。曲线上的橙点可以跳到疑似失误的那一步。点击左侧的 P1 / P2 切换视角，右侧的旗帜打开比较列表。
 3. 打开 **新对局** 选择练习方式。直接点牌面，或在 **拿筹、购买、预留** 里选一步。选中后可以对照模型，点 **确认这一步** 才会落子。可选黄金支付时，界面会显示每种付法和剩余筹码。
 4. 点 **查看分析** 可以直接看建议。默认显示五个重点候选，包含两个模型的首选和能还原的实战招。点 **全部** 展开其余行动。点 **从此处分支** 可以换个走法，**返回原局** 恢复原记录。
 
 **[读牌桌](docs/board.png)**　圆形是筹码，方形是永久折扣。卡牌左上角显示分数，右上角显示奖励宝石，下方是价格。★ 为总分，王冠为贵族。需要色名时，在分析面板右上角的设置中开启。
 
-**插件版**　解压 `splendor-study.zip`，在 `chrome://extensions` 或 `edge://extensions` 开启开发者模式，点击「加载已解压的扩展程序」，选择含 `manifest.json` 的目录。点击工具栏图标打开独立页面。GitHub 自动提供的 Source code 包需要自行构建。
+**旧版用户**　Splendor Study 已更名为 Splendor Studio。旧版 v1 / v2 对局可直接导入。更新前请先导出当前对局。
+
+**插件版**　解压 `splendor-studio.zip`，在 `chrome://extensions` 或 `edge://extensions` 开启开发者模式，点击「加载已解压的扩展程序」，选择含 `manifest.json` 的目录。点击工具栏图标打开独立页面。GitHub 自动提供的 Source code 包需要自行构建。
 
 **平台**　两个版本共用浏览器代码。已在 Windows 的 Edge 插件、Chrome 离线页面和独立 WebKit 测试环境中验证。macOS 推荐使用桌面 Chrome 或 Edge，目前尚未在 Mac 真机验证。
 
@@ -44,11 +46,11 @@
 
 ## English
 
-Offline practice and post-game analysis for classic two-player Splendor. Six policies, side-by-side search, optional gold payments, replay branches and estimated win curves. A Chinese and English interface runs on your computer.
+Splendor Studio is an independent, offline practice and review tool for classic two-player Splendor. Replays exported by Splendor Study remain compatible. Six policies, side-by-side search, optional gold payments, replay branches and estimated win curves. A Chinese and English interface runs on your computer.
 
-1. Download the [portable ZIP](https://github.com/fanjch7/Splendor-Study/releases/latest/download/splendor-study-portable.zip), extract it and open **Splendor-Study.html** in desktop Chrome or Edge. Click **EN**. Windows has been tested. The same package targets macOS, pending a physical Mac check.
+1. Download the [portable ZIP](https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio-portable.zip), extract it and open **Splendor-Studio.html** in desktop Chrome or Edge. Click **EN**. Windows has been tested. The same package targets macOS, pending a physical Mac check.
 2. Drag **example.json** onto the page and select **Review game**. Select a chart point or open the flag menu. Click a card or choose a move in the action panel. Open **All** for the remaining moves and the info icon for precise visit counts. Start with a fast review and try 64 or 512 simulations on individual positions. You can branch from a past move and return to the original game.
-3. For the [extension ZIP](https://github.com/fanjch7/Splendor-Study/releases/latest/download/splendor-study.zip), enable developer mode in your Chromium extensions page and load the extracted folder. Open the app from the toolbar.
+3. For the [extension ZIP](https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio.zip), enable developer mode in your Chromium extensions page and load the extracted folder. Open the app from the toolbar.
 
 Policy-only mode shows legal-action probabilities. Search shows visit shares. The common public-information PUCT driver differs from the upstream engines. The chart uses uncalibrated model estimates. Orange markers flag potentially costly decisions after matched samples of the unseen cards. Review markers are a starting point for investigation.
 
@@ -58,4 +60,4 @@ Inference and file parsing run locally. The extension requests no host permissio
 
 [Build and verification](docs/BUILD.md) · [Record formats](docs/FORMATS.md) · [Roadmap](ROADMAP.md)
 
-Thanks to [SplendoRust](https://github.com/paytonjjones/splendorust/tree/1828507b8d2f0e02bc03d102b9c6d29a54fa8d57), [DinoBoard](https://github.com/Dino-Board/DinoBoard/tree/b81d14aa7feed2f036d66c847831a20386504912), [Splendor-Puffer](https://github.com/Oswfrans/splendor-puffer/tree/1a03a24a8ef6c0658b6d6c8acf843657cae17539), [domdomegg/splendor](https://github.com/domdomegg/splendor/tree/426fa50e06fe99b40620131ca962f418824bb73a), [arrayvec](https://github.com/bluss/arrayvec) and [ONNX Runtime Web](https://github.com/microsoft/onnxruntime/tree/v1.20.1). This project's code is MIT licensed. Bundled components retain their own licenses and notices. Independent study project, unaffiliated with the game publisher or upstream authors.
+Thanks to [SplendoRust](https://github.com/paytonjjones/splendorust/tree/1828507b8d2f0e02bc03d102b9c6d29a54fa8d57), [DinoBoard](https://github.com/Dino-Board/DinoBoard/tree/b81d14aa7feed2f036d66c847831a20386504912), [Splendor-Puffer](https://github.com/Oswfrans/splendor-puffer/tree/1a03a24a8ef6c0658b6d6c8acf843657cae17539), [domdomegg/splendor](https://github.com/domdomegg/splendor/tree/426fa50e06fe99b40620131ca962f418824bb73a), [arrayvec](https://github.com/bluss/arrayvec) and [ONNX Runtime Web](https://github.com/microsoft/onnxruntime/tree/v1.20.1). This project's code is MIT licensed. Bundled components retain their own licenses and notices. Independent project, unaffiliated with the game publisher or upstream authors.

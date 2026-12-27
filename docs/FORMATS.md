@@ -4,14 +4,16 @@
 
 | 来源 | 支持范围 |
 | --- | --- |
-| Splendor Study v2 | 本版本的导出格式，支持未完成的练习、整局与分支。可直接试用 [example.json](example.json)。 |
+| Splendor Studio v2 | 本版本的导出格式，支持未完成的练习、整局与分支。可直接试用 [example.json](example.json)。 |
 | Splendor Study v1 | 旧版的 `version`、`seed`、`moves`。先用旧版引擎重放，恢复其彩色筹码优先的支付。超出新规则集合的旧动作会跳过比较。 |
 | SplendoRust | 双人网页日志 `splendor-web-replay-v1` 或命令行 `format: 1`，引擎必须为 `splendorust-v2`。 |
 | BGA 单视角局面存档 | 从开局到终局的完整 `format: 1`、`frames` 快照，字段说明见下。没有从网站拉取历史记录的功能。 |
 
 BGA 对局网址、网页存档、截屏、纯文字日志、仅事件列表或旧工具的运行状态文件无法作为上述快照直接导入。不同网站及导出器生成的 JSON 不一定兼容。
 
-## Study 与 SplendoRust
+## Splendor Studio 与 SplendoRust
+
+原 Splendor Study 的 v1、v2 对局都能直接打开。新导出的文件名为 `splendor-studio-<seed>.json`，继续使用 `splendor-study-v2` 标识，便于旧版读取。
 
 下面的 SplendoRust 网页记录能复现一个有三种合法付法的局面。将内容保存为 UTF-8 的 JSON 并导入，跳到最后一步，可核对保留黄金、保留红色或保留绿色的差别。
 
@@ -35,7 +37,7 @@ BGA 对局网址、网页存档、截屏、纯文字日志、仅事件列表或�
 }
 ```
 
-命令行记录将 `schema` 字段换成 `"format": 1`，Study v2 则使用 `"schema": "splendor-study-v2"`。推荐用十进制字符串保留 64 位无符号种子。`turns` 统计已完成的单人回合，`revision` 统计含支付等子步骤在内的行动数。两项可省略，提供时必须吻合。最多 1,200 个行动。所有行动从开局或分支起点依次验证。
+命令行记录将 `schema` 字段换成 `"format": 1`，Studio v2 则使用 `"schema": "splendor-study-v2"`。推荐用十进制字符串保留 64 位无符号种子。`turns` 统计已完成的单人回合，`revision` 统计含支付等子步骤在内的行动数。两项可省略，提供时必须吻合。最多 1,200 个行动。所有行动从开局或分支起点依次验证。
 
 每个行动固定七个字节，未用字段填零。颜色顺序为白、蓝、绿、红、黑、金。槽位和 ID 从 0 开始。
 
@@ -49,7 +51,7 @@ BGA 对局网址、网页存档、截屏、纯文字日志、仅事件列表或�
 | 6 | 退回的六种筹码数，含黄金 |
 | 7 | 选择的贵族 ID |
 
-从历史步骤开始走另一条路线时，Study 会保存当时的行动方视角 `origin`，用新种子抽取未知部分。后续翻牌可能与原记录不同。分支不包含旧记录的后续动作。点击「返回原局」可恢复旧记录。含种子的记录能重现发牌顺序，请只在对局结束后分享。
+从历史步骤开始走另一条路线时，Studio 会保存当时的行动方视角 `origin`，用新种子抽取未知部分。后续翻牌可能与原记录不同。分支不包含旧记录的后续动作。点击「返回原局」可恢复旧记录。含种子的记录能重现发牌顺序，请只在对局结束后分享。
 
 ## BGA format 1 快照
 
@@ -61,10 +63,10 @@ BGA 对局网址、网页存档、截屏、纯文字日志、仅事件列表或�
 - 首帧必须是未行动的完整开局，牌堆剩余数量为 `[36,26,16]`。步骤号递增，纯界面步骤造成的间隔需要由 `ui_skips` 说明。可选字段 `actor`、`next_actor`、`kind`、`phase`、`card`、`card_points` 会辅助核对行动。
 - 终局需满足同轮结束条件，比分需匹配。程序按时间顺序追踪公开预留、购买和可见的牌。不会用后面翻出的牌补齐当时的私有信息。无法唯一还原时，相关步骤仅供浏览。若拿筹和退筹的组合不唯一，该回合可以有局面估值，但不会强行判定实战行动。
 
-BGA 原档不提供直接二次导出，以免误传玩家身份。可以从能够还原的局面创建 Study 分支。曲线仅绘制主行动起点和终局，跳过数还包括无法评估的子步骤，因此两者数量可能不同。
+BGA 原档不提供直接二次导出，以免误传玩家身份。可以从能够还原的局面创建 Studio 分支。曲线仅绘制主行动起点和终局，跳过数还包括无法评估的子步骤，因此两者数量可能不同。
 
 ## English summary
 
-Drop a single local JSON file up to 4 MB. Study v1/v2 and two-player SplendoRust web or CLI journals are supported. The sample above ends at a choice between three payments. Each action uses seven bytes, including a type byte and zero padding. The five colored counts in a payment imply the gold required to meet its discounted cost. The supplied [complete example](example.json) is a synthetic Study game.
+Drop a single local JSON file up to 4 MB. Splendor Studio (including legacy Study v1/v2) and two-player SplendoRust web or CLI journals are supported. The sample above ends at a choice between three payments. Each action uses seven bytes, including a type byte and zero padding. The five colored counts in a payment imply the gold required to meet its discounted cost. The supplied [complete example](example.json) is a synthetic Study game.
 
 BGA import requires a finished single-view format-1 frame archive with full opening, player inventories, card and noble catalogs, sequential frames and final scores. Links and event-only logs are unsupported. Unrecoverable decisions are skipped. Branches resample hidden cards from the information available to the acting player.

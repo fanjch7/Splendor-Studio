@@ -300,17 +300,16 @@ header {
 }
 .brand em {
   font-weight: 400;
-  margin-left: 5px;
+  color: #126e58;
+  margin-left: 6px;
   letter-spacing: -0.7px;
 }
 #logo {
-  width: 33px;
-  display: inline-flex;
-  margin-right: 11px;
+  width: 36px;
+  height: auto;
+  aspect-ratio: 1;
+  margin-right: 10px;
   flex-shrink: 0;
-}
-#logo svg {
-  width: 100%;
 }
 .separator {
   height: 20px;
@@ -2021,6 +2020,12 @@ html:not(.colorNames) .assets .stone.none {
   .wrap {
     width: calc(100% - 38px);
   }
+  .top {
+    gap: 4px;
+  }
+  .top .ghost {
+    padding-inline: 9px;
+  }
   .workspace {
     grid-template-columns: minmax(0, 1.69fr) minmax(337px, 1fr);
   }
@@ -2358,7 +2363,7 @@ html:not(.colorNames) .assets .stone.none {
     right: -60px;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 800px) {
   .top .ghost > span,
   .top .separator,
   .top .ghost > i {
@@ -2391,6 +2396,8 @@ html:not(.colorNames) .assets .stone.none {
   #playMenu .popover {
     right: -115px;
   }
+}
+@media (max-width: 700px) {
   .reviewBar {
     gap: 10px;
   }
@@ -2612,9 +2619,6 @@ html:not(.colorNames) .assets .stone.none {
     left: -102px;
     right: auto;
   }
-  .top:has(#original:not([hidden])) .brand em {
-    display: none;
-  }
   .top .primary {
     height: 31px;
     font-size: 11px;
@@ -2626,12 +2630,6 @@ html:not(.colorNames) .assets .stone.none {
   }
 }
 @media (max-width: 370px) {
-  .brand em {
-    display: none;
-  }
-  .top:has(#original:not([hidden])) .brand {
-    font-size: 0;
-  }
   #playMenu .popover {
     left: -65px;
   }
@@ -2946,9 +2944,6 @@ html:not(.colorNames) .assets .stone.none {
 }
 
 @media (max-width: 410px) {
-  html[lang='en'] .brand em {
-    display: none;
-  }
   #playMenu .popover {
     right: -103px;
     left: auto;
@@ -2978,18 +2973,39 @@ html:not(.colorNames) .assets .stone.none {
   }
 }
 @media (max-width: 700px) {
-  .top:has(#original:not([hidden])) .brand {
-    font-size: 16px;
-  }
-  .top:has(#original:not([hidden])) .brand em {
-    display: none;
-  }
   .arena h3 {
     font-size: 12px;
   }
   .match {
     min-width: 0;
     word-break: break-word;
+  }
+}
+/* Use the full name even on the narrowest screens and when returning from a branch. */
+@media (max-width: 480px) {
+  .top .brand {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    font-size: 16px;
+  }
+  .brand #logo {
+    grid-row: 1 / 3;
+    width: 29px;
+    margin-right: 6px;
+  }
+  .brand em {
+    grid-area: 2 / 2;
+    margin: 0;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 370px) {
+  .top:has(#original:not([hidden])) .brand {
+    font-size: 15px;
+  }
+  .top:has(#original:not([hidden])) .brand #logo {
+    width: 26px;
   }
 }
 @container table (max-width:540px) {

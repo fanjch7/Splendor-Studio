@@ -1,6 +1,11 @@
 # Roadmap
 
-Splendor Study focuses on local two-player practice, model comparison and post-game review. It uses public upstream weights. Each release should work without a running inference server.
+Splendor Studio focuses on local two-player practice, model comparison and post-game review. It uses public upstream weights. Each release should work without a running inference server.
+
+## v0.2.2 · Splendor Studio
+
+- [x] Use the new name and faceted S in the extension, offline page and downloads.
+- [x] Preserve the replay format and support both earlier generations of saved games.
 
 ## v0.2.1 · Board and review
 

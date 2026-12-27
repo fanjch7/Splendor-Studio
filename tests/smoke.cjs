@@ -65,8 +65,22 @@ async function test() {
       offline
         ? require('node:url').pathToFileURL(path.resolve(offline)).href
         : worker.url().replace('open.js', 'index.html'),
+      // Opening the standalone page includes decoding every embedded model.
+      { timeout: offline ? 90000 : 18000 },
     );
     await page.waitForSelector('[data-id]');
+    assert.equal(await page.title(), 'Splendor Studio');
+    assert.equal(await page.getAttribute('.brand', 'aria-label'), 'Splendor Studio');
+    assert(await page.locator('#logo').evaluate((img) => img.complete && img.naturalWidth > 0));
+    assert.match(
+      await page.getAttribute('link[rel="icon"]', 'href'),
+      offline ? /^data:image\/png/ : /^mark-32\.png$/,
+    );
+    if (!offline) {
+      const manifest = await page.evaluate(() => chrome.runtime.getManifest());
+      assert.equal(manifest.name, 'Splendor Studio');
+      assert.equal(manifest.action.default_title, 'Open Splendor Studio');
+    }
     assert.equal(await page.locator('#model option').count(), 6);
     await click('#lang');
     await click('#settings summary');
@@ -110,14 +124,27 @@ async function test() {
     await page.waitForSelector('#advance');
     await click('[data-id="0"]');
     await click('#advance');
+    await page.waitForSelector('#original');
+    for (const width of [320, 390, 701, 901]) {
+      await page.setViewportSize({ width, height: 840 });
+      assert(await page.isVisible('.brand em'), 'Studio label at ' + width);
+      assert(
+        await page.locator('.top').evaluate((bar) => bar.scrollWidth <= bar.clientWidth + 1),
+        'Branch toolbar at ' + width,
+      );
+    }
+    await page.setViewportSize({ width: 1380, height: 920 });
     await click('#original');
     assert.match(await page.innerText('#count'), /7 \/ 8/);
     await click('#last');
     const dl = page.waitForEvent('download');
     await click('#save');
-    const saved = JSON.parse(fs.readFileSync(await (await dl).path()));
+    const downloaded = await dl;
+    assert.match(downloaded.suggestedFilename(), /^splendor-studio-\d+\.json$/);
+    const saved = JSON.parse(fs.readFileSync(await downloaded.path()));
     assert.deepEqual(saved.actions.at(-1), pack(5, 0, 0, 2));
     await load(saved);
+    assert.match(await page.textContent('#source'), /Splendor Studio/);
     await click('#findMoves summary');
     await page.fill('#query', 'P1 gold');
     assert.equal(await page.locator('#matches button').count(), 1);
@@ -189,7 +216,7 @@ async function test() {
     await click('#advance');
     await page.waitForSelector('#slider[max="3"]');
     await load({ version: 1, seed: 1, moves: [42, 30, 15] });
-    assert.match(await page.textContent('#source'), /Study v1/);
+    assert.match(await page.textContent('#source'), /Splendor Studio · v1/);
     await page.setViewportSize({ width: 390, height: 840 });
     await click('#show');
     await page.waitForSelector('#advance');

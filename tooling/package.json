@@ -1,5 +1,5 @@
 {
-  "name": "splendor-study-tools",
+  "name": "splendor-studio-tools",
   "private": true,
   "dependencies": {
     "esbuild": "0.25.12",

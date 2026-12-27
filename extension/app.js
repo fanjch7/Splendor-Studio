@@ -911,7 +911,7 @@ $('save').onclick = () => {
   const a = document.createElement('a'),
     record = line.record || line.legacy;
   a.href = URL.createObjectURL(new Blob([JSON.stringify(record)], { type: 'application/json' }));
-  a.download = 'study-' + record.seed + '.json';
+  a.download = 'splendor-studio-' + record.seed + '.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
 };
@@ -959,7 +959,7 @@ $('help').onclick = () => {
       ],
       [
         '复盘',
-        '拖入 Study、SplendoRust 或已结束的 BGA format 1 快照 JSON。方向键逐步查看，放大镜查找行动。点击曲线切换到对应局面。断点表示记录不足。',
+        '拖入 Splendor Studio、SplendoRust 或已结束的 BGA format 1 快照 JSON。方向键逐步查看，放大镜查找行动。点击曲线切换到对应局面。断点表示记录不足。',
       ],
       [
         '疑似失误',
@@ -989,7 +989,7 @@ $('help').onclick = () => {
       ],
       [
         'Review',
-        'Drop a Study or SplendoRust JSON file or a completed BGA format 1 frame archive. Use the arrow keys, find a move or select a chart point. Gaps indicate incomplete information.',
+        'Drop a Splendor Studio or SplendoRust JSON file or a completed BGA format 1 frame archive. Use the arrow keys, find a move or select a chart point. Gaps indicate incomplete information.',
       ],
       [
         'Flags',

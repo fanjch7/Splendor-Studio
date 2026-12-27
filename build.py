@@ -120,12 +120,19 @@ for f in ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threa
 subprocess.run(["node", "portable.cjs"], check=True)
 
 # Explicit allowlists keep local logs, imported games and stray files out of releases.
-base_licenses = ["ORT-LICENSE.txt", "ORT-NOTICES.txt", "STUDY-LICENSE.txt"]
+base_licenses = ["ORT-LICENSE.txt", "ORT-NOTICES.txt", "STUDIO-LICENSE.txt"]
 licenses = [name + "-LICENSE.txt" for name in ["arrayvec", "dino", "g10", "ppo", "rust"]]
 client = [
     "index.html",
     "style.css",
     "manifest.json",
+    "mark.svg",
+    "mark-16.png",
+    "mark-24.png",
+    "mark-32.png",
+    "mark-48.png",
+    "mark-64.png",
+    "mark-128.png",
     "app.js",
     "art.js",
     "archive.js",
@@ -165,7 +172,7 @@ def package(filename, base, files):
         for name in sorted(files + extras):
             source_dir = Path("docs") if name in extras else Path(base)
             payload = (source_dir / name).read_bytes()
-            if name.endswith((".js", ".mjs", ".css", ".html", ".json", ".txt")):
+            if name.endswith((".js", ".mjs", ".css", ".html", ".json", ".txt", ".svg")):
                 payload = payload.replace(b"\r\n", b"\n")
             entry = zipfile.ZipInfo(name, date_time=(2020, 1, 1, 0, 0, 0))
             entry.create_system = 3
@@ -182,12 +189,12 @@ def package(filename, base, files):
 
 
 package(
-    "splendor-study.zip",
+    "splendor-studio.zip",
     "extension",
     client + base_licenses + ["vendor/" + f for f in vendor + licenses],
 )
 package(
-    "splendor-study-portable.zip",
+    "splendor-studio-portable.zip",
     "dist/portable",
-    ["Splendor-Study.html"] + base_licenses + licenses,
+    ["Splendor-Studio.html"] + base_licenses + licenses,
 )

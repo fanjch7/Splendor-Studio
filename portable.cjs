@@ -77,12 +77,16 @@ for(const node of document.querySelectorAll('[data-bin]')){
 const script = loader + bundle('app.js');
 if (/<\/script/i.test(script)) throw Error('Unsafe inline source');
 const digest = crypto.createHash('sha256').update(script).digest('base64');
+const inlineIcon = (name, type) =>
+  'data:image/' + type + ';base64,' + fs.readFileSync('extension/' + name).toString('base64');
 const csp =
   "default-src 'none'; script-src 'sha256-" +
   digest +
-  "' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src blob:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'";
+  "' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src blob:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'";
 const html = read('index.html')
   .replace('<head>', () => '<head><meta http-equiv="Content-Security-Policy" content="' + csp + '">')
+  .replace('href="mark-32.png"', () => 'href="' + inlineIcon('mark-32.png', 'png') + '"')
+  .replace('src="mark.svg"', () => 'src="' + inlineIcon('mark.svg', 'svg+xml') + '"')
   .replace(
     /<link rel="stylesheet" href="style.css"\s*\/?>/,
     () => '<style>' + read('style.css') + '</style>',
@@ -94,13 +98,15 @@ const html = read('index.html')
 if (
   !html.includes('Content-Security-Policy') ||
   !html.includes('data-bin="worker.js"') ||
+  !html.includes('href="data:image/png;base64,') ||
+  !html.includes('src="data:image/svg+xml;base64,') ||
   html.includes('href="style.css"') ||
   html.includes('src="app.js"')
 )
   throw Error('Incomplete HTML bundle');
 const target = 'dist/portable';
 fs.mkdirSync(target, { recursive: true });
-fs.writeFileSync(path.join(target, 'Splendor-Study.html'), html);
+fs.writeFileSync(path.join(target, 'Splendor-Studio.html'), html);
 for (const dir of ['extension', 'extension/vendor'])
   for (const file of fs.readdirSync(dir)) {
     if (file.endsWith('.txt')) fs.copyFileSync(path.join(dir, file), path.join(target, file));

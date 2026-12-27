@@ -1,6 +1,6 @@
-# Building and verifying Splendor Study
+# Building and verifying Splendor Studio
 
-For normal use, download one of the two [release ZIP files](https://github.com/fanjch7/Splendor-Study/releases/latest). The build below is for contributors. Run from the repository root in a fresh Python environment with Git, npm, Node.js 22.12 or newer, and recent stable Rust with edition 2024 support. Python 3.10 or 3.11 is recommended. On Windows, the Rust host toolchain may require Visual Studio C++ build tools. Build dependencies and pinned model downloads require network access.
+For normal use, download one of the two [release ZIP files](https://github.com/fanjch7/Splendor-Studio/releases/latest). The build below is for contributors. Run from the repository root in a fresh Python environment with Git, npm, Node.js 22.12 or newer, and recent stable Rust with edition 2024 support. Python 3.10 or 3.11 is recommended. On Windows, the Rust host toolchain may require Visual Studio C++ build tools. Build dependencies and pinned model downloads require network access.
 
 ```sh
 python -m pip install torch==2.3.0 numpy==1.24.4 onnx==1.16.1 protobuf==4.25.5
@@ -15,9 +15,13 @@ On macOS, use the Python command provided by your virtual environment. `build.py
 | Output | Contents |
 | --- | --- |
 | `extension/` | Unpacked Manifest V3 extension |
-| `dist/portable/Splendor-Study.html` | Local page with embedded worker, WASM and models |
-| `splendor-study.zip` | Unpacked-extension distribution |
-| `splendor-study-portable.zip` | Portable distribution, including licenses, starter guide and example |
+| `dist/portable/Splendor-Studio.html` | Local page with embedded worker, WASM and models |
+| `splendor-studio.zip` | Unpacked-extension distribution |
+| `splendor-studio-portable.zip` | Portable distribution, including licenses, starter guide and example |
+
+### App icons
+
+The extension uses `extension/mark.svg` for the header. The toolbar and tab use checked-in PNGs generated from this same vector. The portable page embeds both the vector and the tab icon. After editing the vector, set `CHROMIUM` to the path of a Chrome or Edge executable and run `node tooling/render-icons.cjs` before rebuilding. A normal build uses the checked-in icons.
 
 ## Integration and assumptions
 
@@ -48,10 +52,16 @@ python tests/dino_reference.py
 node tests/benchmark.cjs
 ```
 
-- Set `STUDY_EXT=.cache/check-extension` to smoke-test the packaged extension. Set `STUDY_HTML=.cache/check-portable/Splendor-Study.html` instead to test the standalone page. Set `STUDY_WEBKIT=1` with the HTML option for WebKit. The smoke test uses a temporary profile, checks that there are no HTTP requests from the app, and saves only synthetic examples to `.cache`.
+- Set `STUDY_EXT=.cache/studio-extension` to smoke-test the packaged extension. Set `STUDY_HTML=.cache/studio-portable/Splendor-Studio.html` instead to test the standalone page. Set `STUDY_WEBKIT=1` with the HTML option for WebKit. The smoke test uses a temporary profile, checks that there are no HTTP requests from the app, and saves only synthetic examples to `.cache`.
 - `node tests/rules.mjs` checks optional and multi-gold payments, hidden information, action indices, snapshots, replay validation and an entire sample game. Optional file arguments exercise completed format-1 archives. `node tests/archives.cjs <file.json>` runs a separate browser review of a local archive, blocks HTTP requests and reports counts only.
 - `tests/verify.cjs` compares Rust browser inference against the corresponding native network on eight observations. It also compares 76 G10 logits with a fixed PyTorch input. `tests/dino_reference.py` checks the expanded Token model against the upstream attention operator on the same eight input tensors. These comparisons isolate network conversion. They do not establish full equivalence of every encoder, rules engine or search setting.
 - `STUDY_PAIRS=24` selects 24 paired openings for `tests/benchmark.cjs`. This is a reproducibility and integration test. The 48 games use raw policies. The six separate 512-simulation checks each repeat one opening. The four games in the user interface are intended as a short demonstration.
+
+### v0.2.2 verification notes
+
+The [Splendor Studio header](wordmark.png) and icons were checked in the packaged Edge extension and the offline Chrome and WebKit pages on Windows. The compact header was also checked at 35 viewport widths in two languages for new games, replays and branches. Testing on physical Mac hardware is pending.
+
+The 83-decision example was exported by v0.2.1, saved in Studio and loaded again by v0.2.1 with identical parsed JSON. The version identifier remains `splendor-study-v2` for compatibility. All 18 vendor files, the search and rules modules and the example match the previous extension release byte for byte.
 
 ### v0.2.1 verification notes
 

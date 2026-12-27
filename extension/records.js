@@ -21,6 +21,7 @@ import {
 import { bga } from './archive.js';
 import { asset } from './platform.js';
 
+// Keep the original wire identifier so Studio files also open in previous releases.
 const schema = 'splendor-study-v2';
 const engine = 'splendorust-v2';
 export const MAX_STEPS = 1200;
@@ -36,7 +37,7 @@ export function newLine(rules, seed = newSeed(), origin = null) {
   const p = origin ? rules.restore(origin, seed) : rules.deal(seed);
   const record = { schema, engine, seed: String(seed), players: 2, actions: [] };
   if (origin) record.origin = p.s;
-  return { source: 'Study', frames: [p], record };
+  return { source: 'Splendor Studio', frames: [p], record };
 }
 export function append(rules, line, index) {
   const p = line.frames.at(-1);
@@ -201,7 +202,11 @@ async function legacy(rules, raw) {
   } finally {
     game.free();
   }
-  return { source: 'Study v1', frames, legacy: { version: 1, seed: raw.seed, moves: raw.moves } };
+  return {
+    source: 'Splendor Studio · v1',
+    frames,
+    legacy: { version: 1, seed: raw.seed, moves: raw.moves },
+  };
 }
 export async function importRecord(rules, raw) {
   ensure(raw && typeof raw === 'object' && !Array.isArray(raw), 'Expected JSON object');

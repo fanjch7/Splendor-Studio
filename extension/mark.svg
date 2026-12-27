@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Splendor Studio">
+  <defs>
+    <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#14ca92"/>
+      <stop offset="1" stop-color="#008564"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="1" y2="0.3">
+      <stop stop-color="#008661"/>
+      <stop offset="1" stop-color="#24dfac"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#ffdc8c"/>
+      <stop offset="1" stop-color="#fff2c9"/>
+    </linearGradient>
+  </defs>
+  <path fill="#035841" d="M33 4H95L116 25V36L102 46 90 31H43V40L101 63 116 78V103L95 124H33L12 103V92L26 82 38 97H85V88L27 65 12 50V25Z"/>
+  <path fill="url(#table)" d="M33 4H95L83 17H47Z"/>
+  <path fill="#08775a" d="M95 4 116 25 83 17Z"/>
+  <path fill="#003f32" d="M83 17 116 25V36L102 46 90 31Z"/>
+  <path fill="#005641" d="M12 25 33 4 25 36 12 50Z"/>
+  <path fill="url(#jade)" d="M33 4 47 17 25 36Z"/>
+  <path fill="#007556" d="M25 36 47 17 43 31V40Z"/>
+  <path fill="#079f77" d="M12 50 25 36 44 56Z"/>
+  <path fill="url(#jade)" d="M25 36 43 40 101 63 66 56H44Z"/>
+  <path fill="#034835" d="M12 50 44 56 62 72 27 65Z"/>
+  <path fill="#003c31" d="M27 65 62 72H84L103 92 85 88Z"/>
+  <path fill="#007657" d="M66 56 101 63 116 78 84 72Z"/>
+  <path fill="#13c38e" d="M101 63 116 78 106 76Z"/>
+  <path fill="#07a47c" d="M84 72 116 78 103 92Z"/>
+  <path fill="url(#gold)" d="M44 56H66L84 72H62Z"/>
+  <path fill="#d49b36" d="M44 56 84 72H62Z"/>
+  <path fill="#004734" d="M116 78V103L95 124 103 92Z"/>
+  <path fill="#13dba1" d="M95 124 81 111 103 92Z"/>
+  <path fill="#008864" d="M38 97H85L103 92 81 111H45Z"/>
+  <path fill="url(#jade)" d="M33 124 45 111H81L95 124Z"/>
+  <path fill="#04694d" d="M26 82 38 97 45 111 26 104Z"/>
+  <path fill="#11bc83" d="M12 92 26 82V104L12 103Z"/>
+  <path fill="#003b2e" d="M12 103 26 104 45 111 33 124Z"/>
+</svg>

@@ -216,12 +216,6 @@ export function mountArt() {
  ${Array.from({ length: 11 }, (_, i) => `<path d="M80 ${4 - i * 5} L${108 + i * 4} 44 80 ${84 + i * 5} ${52 - i * 4} 44Z"/>`).join('')}
  </g></symbol>
  </defs></svg>`;
-  document.getElementById('logo').innerHTML = `<svg aria-hidden="true" viewBox="0 0 40 42">
- <path fill="#116050" d="m20 1 17 10v18L20 41 3 29V11Z"/>
- <path fill="#309078" d="m20 1 17 10-17 4L3 11Z"/><path fill="#0b413a" d="m20 41 8-23 9-7v18Z"/>
- <path fill="#1b7563" d="M3 11 11 18 20 41 3 29Z"/>
- <path fill="none" stroke="#f5d28d" stroke-width="1.2" d="M20 5 32 16 20 36 8 16ZM8 16H32M20 5v31"/>
- <path d="M20 8 22 14 27 16 22 18 20 25 18 18 13 16 18 14Z" fill="#ffe4ad"/></svg>`;
   for (const el of document.querySelectorAll('[data-icon]'))
     el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon));
 }
