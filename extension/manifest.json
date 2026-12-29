@@ -1,7 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Splendor Studio",
-  "version": "0.2.3",
+  "version": "0.2.4",
+  "web_accessible_resources": [
+    { "resources": ["coach.html"], "matches": ["https://*.boardgamearena.com/*"] }
+  ],
   "permissions": ["activeTab", "scripting"],
   "description": "Practice two-player Splendor offline, replay games and open a read-only analysis window on supported practice tables.",
   "icons": {

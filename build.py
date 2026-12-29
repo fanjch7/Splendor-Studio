@@ -144,6 +144,7 @@ client = [
     "coach.js",
     "reader.js",
     "watch-board.js",
+    "float.js",
     "platform.js",
     "records.js",
     "rules.js",

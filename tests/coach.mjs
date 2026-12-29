@@ -31,7 +31,7 @@ for (const url of [
 }
 const url = 'https://boardgamearena.com/13/splendor?table=1';
 await click({ id: 17, url });
-assert.deepEqual(calls.splice(0), ['reader.js', 'watch-board.js', 'coach.html#17']);
+assert.deepEqual(calls.splice(0), ['reader.js', 'watch-board.js', 'float.js']);
 chrome.scripting.executeScript = async () => {
   throw Error('Tab closed');
 };

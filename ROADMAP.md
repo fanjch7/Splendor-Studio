@@ -2,6 +2,11 @@
 
 Splendor Studio focuses on local two-player practice, model comparison and post-game review. It uses public upstream weights. Each release should work without a running inference server.
 
+## v0.2.4 · Practice panel
+
+- [x] Add a floating read-only panel for supported practice tables, with per-move visit shares.
+- [x] Show printed costs, bonus colors, points and card positions.
+
 ## v0.2.2 · Splendor Studio
 
 - [x] Use the new name and faceted S in the extension, offline page and downloads.

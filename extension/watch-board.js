@@ -1,9 +1,6 @@
 (() => {
-  if (globalThis.studioListening) return;
-  globalThis.studioListening = true;
-  const table = new URL(location.href).searchParams.get('table');
-  chrome.runtime.onConnect.addListener((port) => {
-    if (port.name !== 'studio-read' || port.sender.id !== chrome.runtime.id) return;
+  globalThis.watchStudioBoard = (publish) => {
+    const table = new URL(location.href).searchParams.get('table');
     let accepted,
       prior = '',
       stable = '',
@@ -66,7 +63,7 @@
     const send = (message) => {
       const key = JSON.stringify(message);
       if (prior !== key) {
-        port.postMessage(message);
+        publish(message);
         prior = key;
       }
     };
@@ -143,7 +140,7 @@
       }
     }
     timer = setInterval(tick, 550);
-    port.onDisconnect.addListener(() => clearInterval(timer));
     tick();
-  });
+    return () => clearInterval(timer);
+  };
 })();

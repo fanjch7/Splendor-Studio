@@ -13,14 +13,12 @@ chrome.action.onClicked.addListener(async (tab) => {
     await chrome.tabs.create({ url: go('index.html') });
     return;
   }
-  let dest = 'coach.html#' + tab.id;
   try {
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      files: ['reader.js', 'watch-board.js'],
+      files: ['reader.js', 'watch-board.js', 'float.js'],
     });
   } catch {
-    dest = 'coach.html#error';
+    await chrome.windows.create({ url: go('coach.html#error'), type: 'popup', width: 400, height: 535 });
   }
-  await chrome.windows.create({ url: go(dest), type: 'popup', width: 400, height: 535, focused: true });
 });

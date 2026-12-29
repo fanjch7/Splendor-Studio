@@ -1,119 +1,97 @@
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: #b5ccc3 transparent; }
 body {
-  margin: 0;
-  font: 14px/1.55 system-ui;
-  color: #163e35;
-  background: #f5f6f2;
-}
-header {
-  display: flex;
-  align-items: center;
-  background: white;
-  gap: 6px;
-  padding: 9px 14px;
-  font: bold 21px Georgia;
-  color: #103f35;
-  border-bottom: 1px solid #e4eae5;
-}
-i {
-  font-weight: 400;
-  color: #126e58;
-}
-small {
-  margin-left: auto;
-  font: 12px system-ui;
-  color: #136851;
-  background: #e5f4eb;
-  border-radius: 6px;
-  padding: 4px 9px;
-}
-main {
-  padding: 10px 14px;
-}
-.state {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: space-between;
-}
-#retry {
-  flex: none;
-  background: #105f50;
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  padding: 7px 12px;
-  cursor: pointer;
-}
-.opts {
-  display: flex;
-  gap: 8px;
-}
-select {
-  min-width: 0;
-  flex: 1;
-  font: inherit;
-  background: white;
-  padding: 8px;
-  border: 1px solid #dce5dd;
-  border-radius: 9px;
-  color: inherit;
-}
-#model {
-  flex: 1.55;
-}
-p {
-  margin: 9px 0 3px;
-  overflow-wrap: anywhere;
-  font-size: 13px;
-  color: #386657;
-}
-article {
-  border: 1px solid #e0e8df;
-  background: white;
-  border-radius: 11px;
-  padding: 7px 11px;
-  margin: 5px 0;
-}
-article:first-child {
-  color: white;
-  background: #105f50;
-  font-weight: 600;
-}
-b {
-  float: right;
+  margin: 0; color: #193f37; background: #fcfbf7;
+  font: 14px/1.45 "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
-u {
-  display: block;
-  margin-top: 5px;
-  height: 4px;
-  border-radius: 6px;
-  background: #e4ece6;
+#art { position: absolute; width: 0; height: 0; }
+.ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+header, small, label, .opts, .state, .action, .chip, strong, summary, footer { display: flex; align-items: center; }
+header {
+  position: sticky; top: 0; z-index: 2; height: 51px; gap: 5px;
+  padding: 0 82px 0 15px; background: #fcfbf7;
+  font: bold 21px Georgia, serif; letter-spacing: -.45px;
 }
-u span {
-  display: block;
-  height: 100%;
-  background: #1c9677;
-  border-radius: 6px;
+header img { margin-right: 3px; }
+i { font-weight: 400; color: #13745f; }
+small { margin-left: auto; font: 12px system-ui; color: #51746a; gap: 4px; }
+small .ico { width: 15px; }
+main { padding: 3px 14px 0; }
+.opts { gap: 9px; }
+label { flex: 1; position: relative; min-width: 0; }
+label:first-child { flex: 1.4; }
+label .ico { position: absolute; left: 10px; pointer-events: none; color: #387362; }
+label::after {
+  content: ""; position: absolute; right: 13px; top: 14px;
+  width: 5px; height: 5px; border: solid #597870; border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg); pointer-events: none;
 }
-article:first-child u {
-  background: #407f72;
+select {
+  appearance: none; background: white; color: #163f36;
+  font: 500 13px/1.3 "Segoe UI", "Microsoft YaHei UI", system-ui;
+  width: 100%; height: 36px; padding: 0 25px 0 33px; border: 1px solid #d8e1da;
+  border-radius: 10px; cursor: pointer;
 }
-article:first-child span {
-  background: #ffda89;
+select:hover { border-color: #85afa0; }
+:focus-visible { outline: 2px solid #13947e; outline-offset: 1px; }
+.state { gap: 8px; color: #58736b; font-size: 12px; padding: 10px 4px; }
+.state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #b59250; flex: none; }
+.state:has(+ #moves article)::before { background: #159578; box-shadow: 0 0 0 3px #e1f1eb; }
+.share { margin-left: auto; }
+.state:has(+ #moves:empty) .share { display: none; }
+#status { margin: 0; overflow-wrap: anywhere; }
+#retry { margin-left: auto; flex: none; background: #105f50; color: white; border: 0; border-radius: 7px; padding: 7px 12px; cursor: pointer; }
+article {
+  display: grid; grid-template-columns: 24px minmax(0,1fr) auto; gap: 0 6px;
+  align-items: center; min-height: 46px; padding: 5px 9px;
+  border-bottom: 1px solid #e5eae5;
 }
+.rank { font: 500 12px/1 "Segoe UI", system-ui; color: #758880; font-variant-numeric: tabular-nums; }
+.action { gap: 6px; flex-wrap: wrap; font-weight: 500; font-size: 13px; }
+.action small { display: block; font: 12px/1.4 "Microsoft YaHei UI", system-ui; color: #577568; }
+#moves > article:first-child .action small { color: #c3e7dc; margin-top: 2px; }
+article:not(:first-child) .action:has(small) { grid-row: span 2; }
+article:has(.action small) .rank { grid-row: span 2; }
+.chip { gap: 3px; white-space: nowrap; }
+.jewel { width: 21px; height: 21px; flex: none; filter: drop-shadow(0 1px 1px #092d3526); }
+.chip .ico { color: #e2ad37; width: 20px; height: 20px; }
+b { font: 600 13px/1.2 "Segoe UI", system-ui; font-variant-numeric: tabular-nums; text-align: right; }
+u { grid-column: 3; margin-top: -4px; height: 3px; width: 62px; border-radius: 4px; background: #e1e9e3; }
+u span { display: block; height: 100%; background: #379983; border-radius: inherit; }
+#moves > article:first-child {
+  position: relative; isolation: isolate; overflow: hidden; color: white;
+  background: linear-gradient(115deg,#083f39,#096653 75%,#137562);
+  grid-template-columns: minmax(0,1fr) auto; gap: 5px;
+  border: 0; border-radius: 14px; padding: 11px 14px 13px; margin-bottom: 4px;
+}
+.pattern { position: absolute; width: 180px; height: 110px; right: -10px; top: -10px; color: #a6e8cc; opacity: .16; z-index: -1; }
+strong { grid-column: 1 / -1; gap: 5px; color: #f9dda0; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; }
+strong .ico { width: 13px; height: 13px; fill: currentColor; }
+#moves > article:first-child .action { font-size: 15px; font-weight: 600; gap: 7px; }
+#moves > article:first-child .jewel { width: 24px; height: 24px; }
+#moves > article:first-child b { font-size: 17px; }
+#moves > article:first-child u { grid-column: 1 / -1; width: 100%; height: 4px; background: #ffffff30; margin-top: 4px; }
+#moves > article:first-child u span { background: linear-gradient(90deg,#edbd63,#ffe3a2); }
+summary { cursor: pointer; list-style: none; gap: 5px; }
+summary::-webkit-details-marker { display: none; }
+#moves summary { justify-content: center; height: 35px; font-size: 12px; color: #166853; }
+#moves summary:hover { background: #eff4ef; border-radius: 9px; }
+details[open] summary .ico { transform: rotate(180deg); }
 footer {
-  color: #61756f;
-  font-size: 12px;
-  margin-top: 14px;
+  margin: 0 -14px; padding: 10px 17px; border-top: 1px solid #e2e9e2;
+  background: #f2f5ef; color: #526c62; font-size: 11.5px; justify-content: space-between; flex-wrap: wrap;
 }
-summary {
-  cursor: pointer;
-  color: #166758;
-}
-details article:first-of-type {
-  font-weight: 400;
+footer details { display: contents; }
+footer summary { color: #386557; margin-left: auto; }
+footer details::details-content { flex-basis: 100%; }
+footer p { flex-basis: 100%; margin: 7px 0 0; }
+@media (max-width: 355px) {
+  header { font-size: 18px; }
+  header small, label .ico { display: none; }
+  select { padding-left: 9px; }
+  article { padding-inline: 3px; grid-template-columns: 18px minmax(0,1fr) auto; }
+  .action, #moves > article:first-child .action { gap: 4px; font-size: 13px; }
+  #moves > article:first-child b { font-size: 14px; }
+  #moves > article:first-child .jewel { width: 20px; height: 20px; }
 }

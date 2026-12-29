@@ -52,9 +52,12 @@ with zipfile.ZipFile(root / "splendor-studio.zip") as z:
     assert b'src="mark.svg"' in z.read("index.html")
     assert b'href="mark-32.png"' in z.read("index.html")
     assert manifest["version"].encode() in z.read("START-HERE.txt").splitlines()[0]
-    for name in ("coach.html", "coach.css", "coach-start.js", "coach.js", "reader.js", "watch-board.js", "open.js"):
+    for name in ("coach.html", "coach.css", "coach-start.js", "coach.js", "reader.js", "watch-board.js", "float.js", "open.js"):
         assert z.read(name) == (root / "extension" / name).read_bytes().replace(b"\r\n", b"\n")
 assert sorted(manifest["permissions"]) == ["activeTab", "scripting"]
+assert manifest["web_accessible_resources"] == [
+    {"resources": ["coach.html"], "matches": ["https://*.boardgamearena.com/*"]}
+]
 assert not any(manifest.get(k) for k in ("host_permissions", "optional_host_permissions", "content_scripts"))
 html = (portable / "Splendor-Studio.html").read_bytes()
 assert b'<title>Splendor Studio</title>' in html[:2000]

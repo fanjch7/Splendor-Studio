@@ -1,4 +1,4 @@
-Splendor Studio 0.2.3  ·  经典双人练习与复盘
+Splendor Studio 0.2.4  ·  经典双人练习与复盘
 
 1. 便携版请解压后，用桌面 Chrome 或 Edge 打开 Splendor-Studio.html。
    插件版请在 chrome://extensions 或 edge://extensions 打开开发者模式，
@@ -18,7 +18,8 @@ Splendor Studio 0.2.3  ·  经典双人练习与复盘
    Win estimates are uncalibrated. No account or server is required.
 
 插件专用 · 仅限允许外部辅助的 BGA 经典双人练习桌。在牌桌页点击插件图标，
-从开局保持分析窗开启。括号内是搜索访问占比。关闭小窗即停止读取。
+从开局保持分析窗开启。拖动标题栏移动，点「−」收起。右侧百分比是搜索访问占比。
+例如 421白（2分）表示牌面费用为 4、2、1，提供白色折扣，价值 2 分。关闭小窗即停止读取。
 Extension only · On a classic two-player BGA practice table where assistance is
 allowed, click the toolbar icon at the start. Close the window to stop reading.
 

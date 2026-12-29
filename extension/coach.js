@@ -1,6 +1,8 @@
-import { Rules, printed, ensure, equal, MAIN, RETURN, NOBLE, CLAIM, HELD } from './rules.js';
-import { describe, brief, pct } from './view.js';
+import { Rules, printed, ensure, equal, MAIN, RETURN, NOBLE, CLAIM, HELD, HOLD, BUY, BLIND, TAKE, GIVE } from './rules.js';
+import { describe, brief, pct, t, name } from './view.js';
+import { mountArt, icon, jewel, pattern } from './art.js';
 import { createWorker, prefs } from './platform.js';
+mountArt();
 const $ = (id) => document.getElementById(id);
 let rules;
 function decode(f) {
@@ -64,7 +66,7 @@ let worker,
 function render(p, r) {
   const rest = document.createElement('details'),
     more = document.createElement('summary');
-  more.textContent = '其余行动';
+  more.innerHTML = t('其余行动', 'More moves') + ' (' + (p.actions.length - 5) + ')' + icon('down');
   rest.append(more);
   const order = p.actions
     .map((_, i) => i)
@@ -72,11 +74,21 @@ function render(p, r) {
   order.forEach((i, j) => {
     const a = p.actions[i],
       v = r.visits[i] / r.budget;
-    let label = describe(p.s, a, rules);
-    if (a[0] === HELD) {
-      const c = rules.cards[p.s.players[p.s.current].reserved[a[1]].id];
-      label += ' · ' + '白蓝绿红黑'[c.bonus] + c.points + '分';
-    }
+    const [kind, slot] = a;
+    const card = [HOLD, BUY].includes(kind) ? rules.cards[p.s.market[slot]] :
+      kind === HELD ? rules.cards[p.s.players[p.s.current].reserved[slot].id] : null;
+    let label, position;
+    if (card) {
+      const code = card.cost.filter(Boolean).sort((x, y) => y - x).join('');
+      const verb = kind === HOLD ? t('预留', 'Hold') : t('购买', 'Buy');
+      label = verb + ' ' + code + t(`${'白蓝绿红黑'[card.bonus]}（${card.points}分）`,
+        ` ${['White','Blue','Green','Red','Black'][card.bonus]} (${card.points} pt)`);
+      const tier = 1 + Math.floor(slot / 4), column = 1 + (slot % 4);
+      position = kind === HELD ? t(`已预留 · 第${slot + 1}张`, `Reserved #${slot + 1}`) :
+        t(`第${tier}层左起第${column}张`, `Tier ${tier}, #${column} from left`);
+    } else if (kind === BLIND) {
+      label = t(`盲留 第${slot + 1}层牌堆`, `Blind hold from tier ${slot + 1}`);
+    } else label = describe(p.s, a, rules);
     if (a[0] === CLAIM) {
       const req = rules.nobles[p.s.nobles[a[1]]];
       if (req) label += ' ' + req.map((x, k) => (x ? '白蓝绿红黑'[k] + x : '')).join('');
@@ -89,7 +101,40 @@ function render(p, r) {
     row.title = r.visits[i] + ' / ' + r.budget;
     fill.style.width = v * 100 + '%';
     bar.append(fill);
-    row.append(value, label, bar);
+    const action = document.createElement('div');
+    action.className = 'action';
+    if (a[0] === TAKE || a[0] === GIVE) {
+      action.append(a[0] === TAKE ? t('拿取', 'Take') : t('退还', 'Return'));
+      a.slice(1, a[0] === TAKE ? 6 : 7).forEach((count, k) => {
+        if (!count) return;
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.innerHTML = k === 5 ? icon('coin') : jewel(k);
+        chip.append(name(k) + (count > 1 ? '×' + count : ''));
+        action.append(chip);
+      });
+    } else {
+      action.innerHTML = card ? jewel(card.bonus) : icon(a[0] === CLAIM ? 'crown' : 'cards');
+      if (card) {
+        const title = document.createElement('span');
+        const location = document.createElement('small');
+        location.textContent = position;
+        title.append(label, location);
+        action.append(title);
+      } else action.append(label);
+    }
+    if (!j) {
+      const badge = document.createElement('strong');
+      badge.innerHTML = icon('star') + t('首选行动', 'Top move');
+      row.insertAdjacentHTML('afterbegin', pattern('engraving'));
+      row.append(badge);
+    } else {
+      const rank = document.createElement('span');
+      rank.className = 'rank';
+      rank.textContent = String(j + 1).padStart(2, '0');
+      row.append(rank);
+    }
+    row.append(action, value, bar);
     (j < 5 ? $('moves') : rest).append(row);
   });
   if (order.length > 5) $('moves').append(rest);
@@ -99,6 +144,7 @@ function refresh(f) {
   last = f;
   const id = ++revision;
   $('moves').replaceChildren();
+  document.documentElement.scrollTop = 0;
   if (pending) {
     worker.terminate();
     worker = null;
@@ -138,7 +184,7 @@ function refresh(f) {
         $('retry').hidden = false;
         return;
       }
-      $('status').textContent = head + ' · ' + budget + ' 次搜索';
+      $('status').textContent = head;
       render(p, data.result.one);
     };
     worker.postMessage({ id, type: 'inspect', s: p.s, model, budget });
@@ -160,9 +206,8 @@ for (const [id, values] of [
     if (last) refresh(last);
   };
 }
-export async function start() {
-  const tab = Number(location.hash.slice(1));
-  if (!Number.isInteger(tab) || tab <= 0) {
+export async function start(channel) {
+  if (window === parent) {
     refresh({ note: '无法连接。请在 BGA 牌桌重新点击插件图标。' });
     return;
   }
@@ -176,19 +221,20 @@ export async function start() {
     return;
   }
   $('status').textContent = '正在读取牌桌…';
-  const port = chrome.tabs.connect(tab, { name: 'studio-read', frameId: 0 });
   const timer = setTimeout(() => {
     refresh({ note: '牌桌未响应。请切回牌桌页，重新点击插件图标。' });
     $('retry').hidden = false;
   }, 5000);
-  port.onMessage.addListener((message) => {
-    clearTimeout(timer);
-    refresh(message);
+  channel.then((port) => {
+    const size = new ResizeObserver(() => port.postMessage({ height: document.body.offsetHeight }));
+    size.observe(document.body);
+    port.onmessage = ({ data }) => {
+      clearTimeout(timer);
+      refresh(data);
+    };
+    window.addEventListener('pagehide', () => {
+      size.disconnect();
+      port.close();
+    });
   });
-  port.onDisconnect.addListener(() => {
-    clearTimeout(timer);
-    void chrome.runtime.lastError;
-    refresh({ note: '连接已断开，请在牌桌页重新点插件图标' });
-  });
-  window.addEventListener('pagehide', () => port.disconnect());
 }

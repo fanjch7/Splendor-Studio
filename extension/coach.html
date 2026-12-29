@@ -2,19 +2,23 @@
 <html lang="zh-CN">
   <meta charset="utf-8" /><title>Splendor Studio · 只读分析</title>
   <link rel="icon" href="mark-32.png" /><link rel="stylesheet" href="coach.css" />
-  <header><img alt="" src="mark.svg" width="32" />Splendor <i>Studio</i><small>只读</small></header>
+  <div id="art" aria-hidden="true"></div>
+  <header><img alt="" src="mark.svg" width="29" />Splendor <i>Studio</i><small data-icon="inspect">只读</small></header>
   <main>
     <div class="opts">
-      <select id="model" aria-label="模型"></select
-      ><select id="budget" aria-label="搜索次数"></select>
+      <label data-icon="layers"><select id="model" aria-label="模型"></select></label>
+      <label data-icon="search"><select id="budget" aria-label="搜索次数"></select></label>
     </div>
     <div class="state">
       <p id="status" role="status">正在启动分析窗…</p>
+      <span class="share" title="搜索访问次数占比，并非胜率">搜索占比</span>
       <button id="retry" hidden>重试</button>
     </div>
     <section id="moves"></section>
-    <footer>
-      仅限允许辅助的练习桌 · 关闭此窗即停止读取<br />百分比为搜索访问占比，非胜率。对手预留仅按层级估计。
+    <footer><span>仅限允许辅助的练习桌</span>
+      <details><summary data-icon="info">分析说明</summary>
+        <p>括号内为搜索访问占比，并非胜率。对手的预留牌仅按层级估计。关闭面板即停止读取。</p>
+      </details>
     </footer>
   </main>
   <script src="coach-start.js"></script>
