@@ -8,6 +8,7 @@ rustup target add wasm32-unknown-unknown
 python build.py
 python tests/packages.py
 node tests/rules.mjs
+node tests/coach.mjs
 ```
 
 On macOS, use the Python command provided by your virtual environment. `build.py` installs the pinned JavaScript tools under `.cache` using `tooling/package-lock.json`. Rust dependencies are locked in `bridge/Cargo.lock`. Generated models, build caches and ZIPs are excluded from Git.

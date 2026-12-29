@@ -17,7 +17,9 @@
 
 **插件版**　解压 `splendor-studio.zip`，在 `chrome://extensions` 或 `edge://extensions` 开启开发者模式，点击「加载已解压的扩展程序」，选择含 `manifest.json` 的目录。点击工具栏图标打开独立页面。GitHub 自动提供的 Source code 包需要自行构建。
 
-**平台**　两个版本共用浏览器代码。已在 Windows 的 Edge 插件、Chrome 离线页面和独立 WebKit 测试环境中验证。macOS 推荐使用桌面 Chrome 或 Edge，目前尚未在 Mac 真机验证。
+**只读分析窗（v0.2.3 源码预览）**　仅限允许外部辅助的 BGA 经典双人练习桌。请从开局点击插件图标，轮到自己时查看推荐。括号内是搜索访问占比。对手的预留牌只按层级估计。若中途打开且缺少已购牌信息，分析会暂停。关闭小窗即停止读取，刷新后需重新点击图标。插件使用 `activeTab` 和 `scripting` 临时读取当前牌桌，不执行行动。v0.2.2 下载包和便携版不含此功能。
+
+**平台**　两个版本共用浏览器代码。离线功能已在 Windows 的 Edge 插件、Chrome 离线页面和独立 WebKit 测试环境中验证。macOS 推荐使用桌面 Chrome 或 Edge，目前尚未在 Mac 真机验证。
 
 ![示例对局的估计胜率曲线、疑似失误和两套模型的搜索占比](docs/review.png)
 
@@ -56,7 +58,9 @@ Policy-only mode shows legal-action probabilities. Search shows visit shares. Th
 
 ## Privacy and credits
 
-Inference and file parsing run locally. The extension requests no host permissions. The app keeps preferences and aggregate first-choice counts in local browser storage. Export your game before replacing it or closing the page. A seed can reproduce the deal, so share records only after play. The included [example](docs/example.json) is a synthetic game.
+The v0.2.3 source preview adds a read-only window for classic two-player BGA practice tables where outside help is allowed. Click the toolbar icon at the start of play. The extension uses `activeTab` and `scripting` to read the rendered board on demand, with no persistent host access. It never submits moves. Close the window to stop reading. Missing purchase history may prevent analysis. The portable edition and v0.2.2 downloads do not include this feature.
+
+Inference and file parsing run locally. The app keeps preferences and aggregate first-choice counts in local browser storage. Export your game before replacing it or closing the page. A seed can reproduce the deal, so share records only after play. The included [example](docs/example.json) is a synthetic game.
 
 [Build and verification](docs/BUILD.md) · [Record formats](docs/FORMATS.md) · [Roadmap](ROADMAP.md)
 

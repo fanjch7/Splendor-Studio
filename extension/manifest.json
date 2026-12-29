@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Splendor Studio",
-  "version": "0.2.2",
-  "description": "Practice two-player Splendor offline, compare six open models and replay past games. Independent, unofficial analysis tool.",
+  "version": "0.2.3",
+  "permissions": ["activeTab", "scripting"],
+  "description": "Practice two-player Splendor offline, replay games and open a read-only analysis window on supported practice tables.",
   "icons": {
     "16": "mark-16.png",
     "24": "mark-24.png",

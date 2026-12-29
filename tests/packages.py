@@ -52,7 +52,10 @@ with zipfile.ZipFile(root / "splendor-studio.zip") as z:
     assert b'src="mark.svg"' in z.read("index.html")
     assert b'href="mark-32.png"' in z.read("index.html")
     assert manifest["version"].encode() in z.read("START-HERE.txt").splitlines()[0]
-assert not any(manifest.get(k) for k in ("permissions", "host_permissions", "content_scripts"))
+    for name in ("coach.html", "coach.css", "coach-start.js", "coach.js", "reader.js", "watch-board.js", "open.js"):
+        assert z.read(name) == (root / "extension" / name).read_bytes().replace(b"\r\n", b"\n")
+assert sorted(manifest["permissions"]) == ["activeTab", "scripting"]
+assert not any(manifest.get(k) for k in ("host_permissions", "optional_host_permissions", "content_scripts"))
 html = (portable / "Splendor-Studio.html").read_bytes()
 assert b'<title>Splendor Studio</title>' in html[:2000]
 assert b'img-src data:' in html[:1000]
@@ -70,4 +73,4 @@ for match in re.finditer(rb'data-bin="([^"]+)">([^<]+)</script>', html):
     if name != "worker.js":
         assert name in model_files and data == (ext / "vendor" / name).read_bytes()
 assert model_files | {"worker.js"} == assets
-print("Matching icons and offline assets, intact script hash, no website permissions.")
+print("Matching icons and offline assets, intact script hash, no persistent host access.")
