@@ -18,10 +18,12 @@ function decode(f) {
     f.nobles.filter((n) => n.owner === seat).map((n) => rules.nobles.findIndex((v) => equal(v, n.cost)));
   const players = f.players.map((p, i) => {
     const owned = p.owned.map(card);
-    ensure(
-      p.discounts.every((n, j) => n === owned.filter((k) => rules.cards[k].bonus === j).length),
-      '已购牌记录不全，请展开完整对局日志。若仍不全，请下局从开局保持分析窗开启。',
-    );
+    const missing = p.discounts.map((n, j) => n - owned.filter((k) => rules.cards[k].bonus === j).length);
+    ensure(missing.every((n) => n >= 0), '等待已购牌与折扣同步');
+    if (missing.some(Boolean)) {
+      const detail = missing.map((n, j) => n ? '白蓝绿红黑'[j] + '×' + n : '').filter(Boolean).join('、');
+      throw Error((i === current ? '我方' : '对手') + '已购牌待确认（' + detail + '）。请展开完整日志，系统会自动重查。');
+    }
     ensure(
       p.score === owned.reduce((v, k) => v + rules.cards[k].points, 3 * nobles(i).length),
       '等待分数同步',

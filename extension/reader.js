@@ -136,10 +136,8 @@
     10:"33300",11:"03303",12:"40040"};
   // From public award logs and removed tiles.
   const NOBLE_NAMES = {"mariam uz zamani":3, "askia muhammad i":9};
-  // Development-card log sprites have a different atlas from the coin log
-  // sprites. These four mappings were directly checked against 19 purchases
-  // and their public discount changes.
-  const LOG_BONUS = {E:0,C:1,R:2,O:3};
+  // Development-card log sprites use a different atlas from coin sprites.
+  const LOG_BONUS = {E:0,C:1,R:2,O:3,S:4};
   function nobleCost(id) {
     return Object.hasOwn(ARCHIVED_NOBLES,id) ? Array.from(ARCHIVED_NOBLES[id], Number) : null;
   }
@@ -149,6 +147,12 @@
     const [bonus, points, ...cost] = Array.from(ARCHIVED[id-1], Number);
     return {tier:tierOf(id), bonus, points, cost, bga_id:id};
   }
+  // Two printed faces are known from the classic set, but their BGA IDs
+  // are unverified. Include them in ambiguity checks without assigning IDs.
+  const classicFaces = Array.from({length:90}, (_,i) => archivedFace(i+1)).filter(Boolean).concat([
+    {tier:2, bonus:0, points:1, cost:[0,0,3,2,2]},
+    {tier:2, bonus:0, points:2, cost:[0,0,0,5,0]},
+  ]);
   function printedFace(e, tier, id) {
     requireValue(shown(e) && !e.closest(".spl_hidden,[class*='spl_back_']"), "牌面未公开。");
     if (id == null) id = Number(e.id.match(/^card_(\d+)$/)?.[1]) || null;
@@ -725,7 +729,7 @@
     if (!actor || !last.length || last.some(r => r.actor === actor)) return null;
     return {actor,move};
   }
-  const api = {read, meta, finished, printedFace, actionLogs, turnPrompt, boardTurn, recoveryClock, gameRoute, boardDocument,
+  const api = {read, meta, classicFaces, finished, printedFace, actionLogs, turnPrompt, boardTurn, recoveryClock, gameRoute, boardDocument,
     completeTake, trayAmounts, selectedTokenCount: chip => count(chip,true,1), stockTokenCount: chip => count(chip,true), tileCost: node =>
     visible(node, ".spl_noblecost").length ? vector(node, ".spl_noblecost", 5) :
       nobleCost(node.id.match(/^noble_(\d+)$/)?.[1])};
