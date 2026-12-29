@@ -1,17 +1,24 @@
 <h1 align="center"><img src="extension/mark.svg" width="38" alt="" align="absmiddle" /> Splendor Studio</h1>
 
-<p align="center"><strong>经典双人《璀璨宝石》练习与复盘</strong><br />
-试走不同招法，比较六个开源模型，看看哪一步改变了局势。</p>
+<p align="center"><strong>经典双人《璀璨宝石》 · 策略研究与对局复盘</strong><br />
+用同一个局面，看看不同模型如何权衡拿筹、预留和购买。</p>
 
 <p align="center">
-  <strong><a href="https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio.zip">下载 Chrome / Edge 插件</a></strong>
-  &nbsp; · &nbsp;
-  <strong><a href="https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio-portable.zip">下载离线便携版</a></strong>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/fanjch7/Splendor-Studio/releases/latest">版本说明</a>
-  &nbsp; · &nbsp;
+  <a href="#源码导读">源码导读</a> &nbsp; · &nbsp;
+  <a href="docs/FORMATS.md">对局格式</a> &nbsp; · &nbsp;
+  <a href="https://github.com/fanjch7/Splendor-Studio/issues">交流与联系</a> &nbsp; · &nbsp;
   <a href="#english">English</a>
 </p>
+
+> **关于试用**　这里公开源码和研究示例，欢迎阅读、讨论。为维护线上对局的公平性，本仓库不公开提供插件或便携版安装包。如想用于离线练习、赛后复盘或研究，请[联系作者](https://github.com/fanjch7/Splendor-Studio/issues/new?title=Splendor%20Studio%20%E8%AF%95%E7%94%A8%E4%BA%A4%E6%B5%81)并简单说明用途。群友也可以直接私信我。Issue 内容公开，请勿留下私人联系方式。
+
+## 一局牌，哪些地方值得回看？
+
+![示例对局的估计胜率曲线和两个模型的行动比较](docs/review.png)
+
+橙点标出值得回看的回合。复盘时，先想想当时为什么这样走，再比较另一种走法。在相同的未知牌样本下，如果换招后模型给出的平均胜率估计高出至少 8 个百分点，且差异超过两倍采样标准误，程序就会标橙。模型也可能看错，标记只是讨论的起点。
+
+## 两个回合，读懂搜索结果
 
 <p align="center">
   <a href="docs/panel-take.png"><img src="docs/panel-take.png" width="44%" align="top" alt="DinoBoard 推荐拿取白、蓝、黑各一枚，搜索占比 29.7%" /></a>
@@ -20,41 +27,20 @@
 </p>
 <p align="center"><sub>v0.2.4 插件界面截图 · 本地回放中的两个回合 · 点击图片放大</sub></p>
 
-## 装插件，三步就好
+第一张图中，拿白、蓝、黑各一枚排在首位，但只占 29.7% 的搜索次数，其他选择也值得比较。第二张图中，模型把 128 次搜索中的 82 次分给了购买「421绿（2分）」这个行动。**64.1% 是搜索访问占比，不代表胜率。** 牌名里的 421 来自三种宝石的标价，绿色表示永久折扣，买下后得 2 分。
 
-1. **[下载插件 ZIP](https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio.zip)**，解压到一个固定文件夹。安装后请保留这个文件夹。
-2. **打开扩展管理页**。Chrome 地址栏输入 `chrome://extensions`，Edge 输入 `edge://extensions`，开启「开发者模式」。
-3. **点击「加载已解压的扩展程序」**，选中能直接看到 `manifest.json` 的文件夹。点浏览器右上角的拼图图标，找到 **Splendor Studio**，把它固定到工具栏。
+## 源码导读
 
-**打开悬浮窗**　仅在允许外部辅助的 BGA 经典双人练习桌使用。开局时点击工具栏上的绿色 **S**，轮到你时就能看到推荐。拖动标题栏移动，点 **−** 收起，点 **×** 关闭并停止读取。所有行动由你自己操作。
-
-**看懂推荐**　图中的「421绿（2分）」表示牌面标出的三种宝石费用分别为 4、2、1 颗，买下后提供绿色折扣并得 2 分。下方写着牌的位置。右侧 **64.1%** 表示 128 次搜索里有 82 次访问了这个行动。这是搜索占比，不代表胜率。
-
-## 想离线练习或复盘？
-
-**[下载便携版 ZIP](https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio-portable.zip)**，解压后用电脑上的 Chrome 或 Edge 打开 `Splendor-Studio.html`。已装插件的用户在普通网页点绿色 **S**，也能打开练习页。
-
-- **自己打一局**　点「新对局」，选好行动后点「查看分析」，对比模型的选择，再点「确认这一步」。
-- **先看一局示例**　把解压目录里的 `example.json` 拖进页面，点「全局复盘」。点曲线上的橙色标记，回到疑似失误的那一步。
-- **试试另一种走法**　点「从此处分支」继续下，想回去时点「返回原局」。
-
-![示例复盘中的估计胜率曲线、疑似失误和两套模型的行动占比](docs/review.png)
+| 想了解的问题 | 从这里读起 |
+| --- | --- |
+| 怎样判断合法行动，黄金可以怎么付？ | [规则与支付](extension/rules.js) |
+| 怎样让不同模型评估同一局面？ | [模型适配](extension/models.js) |
+| 怎样分配搜索次数，比较两种走法？ | [搜索与分支比较](extension/search.js) |
+| 怎样从历史记录还原当时可见的信息？ | [对局记录](extension/records.js) · [历史导入](extension/archive.js) |
+| 怎样检验规则和隐藏信息处理？ | [规则测试](tests/rules.mjs) · [验证说明](docs/BUILD.md) |
 
 <details>
-<summary><strong>安装、更新和常见问题</strong></summary>
-
-- **该下哪个文件？** 想用悬浮窗选插件版，只想练习和复盘选便携版。两个版本都自带模型，无需 Python、独立显卡或服务器。请用上方下载链接，GitHub 的 Source code 包需要自行构建。
-- **支持哪些电脑？** Windows 已测试。macOS 建议使用桌面 Chrome 或 Edge，尚未在 Mac 真机验证。
-- **没看到推荐？** 确认已进入经典双人练习桌并轮到自己。刷新牌桌后要重新点绿色 S。中途打开可能缺少已购牌记录，建议从开局保持悬浮窗开启。
-- **怎么更新？** 先导出当前对局，再将新版解压覆盖原插件目录。在扩展管理页点「重新加载」，然后刷新牌桌。旧版 Splendor Study 的 v1 / v2 存档仍可导入。
-- **能直接导入 BGA 网址吗？** 目前需要支持的对局文件。详见[导入格式](docs/FORMATS.md)和[牌桌图解](docs/board.png)。
-
-</details>
-
-<details>
-<summary><strong>模型怎么选？如何理解搜索占比和胜率曲线？</strong></summary>
-
-第一次用可以保留默认设置。复盘时可以对照 DinoBoard 和 SplendoRust，先快速看完整局，再对关键回合加大搜索次数。
+<summary><strong>六套公开模型与使用范围</strong></summary>
 
 | 选项 | 上游权重与用途 |
 | --- | --- |
@@ -67,30 +53,25 @@
 
 各模型采用本项目的统一搜索器，结果会和上游完整程序有所不同。支付与退筹共享 G10 策略。SplendoRust 的贵族选择、domdomegg PPO 遇到额外贵族时的决策也交给 G10。单步界面会标明替用来源。
 
-- **两种搜索**　点击进度条旁的放大镜，输入 `黄金`、`P2 购买`、轮数或 `#13`。模型搜索可选仅策略、16、64、128、256、512 次。单步次数在分析面板顶部选择，整局复盘和分支采样在右上角设置中调整。
-- **行动占比**　绿条与蓝条分别对应主模型和对照模型。仅策略模式显示行动概率，搜索模式显示访问占比。点占比旁的 ⓘ 查看每一招的次数、估值和推理耗时。横线表示未搜索过该招。
-- **估计胜率**　把当时行动方可见信息得到的估值换算到选定座位。每个点使用当时可用的信息，终局按真实结果结算，平局计一半。曲线未经实战校准。信息不够时留空。
-- **疑似失误**　实战招和建议招分别在相同的 4、8、16 或 32 组未知牌样本中完成当前回合，再评估下一个局面。建议招平均多出至少 8 个百分点且超过两倍采样标准误时标橙。模型偏差不包含在标准误内。建议用更高搜索量或另一模型复查。
-- **历史记录**　支持本工具 v1/v2、SplendoRust 双人网页或命令行记录，以及指定的已结束 BGA 单视角快照 JSON。不能直接打开对局网址、截图或纯文字日志。详见[导入格式和限制](docs/FORMATS.md)。
-
 </details>
 
 <details>
-<summary><strong>权限与隐私</strong></summary>
+<summary><strong>公平对局与隐私</strong></summary>
 
-插件使用 `activeTab` 和 `scripting`，在你点击图标后临时读取当前练习桌的可见信息，不会替你提交行动。对手预留牌只按层级估计。模型推理和文件解析都在本机完成，浏览器会保存偏好和首选统计。对局种子可以还原发牌顺序，请在对局结束后再分享存档。
+请勿在排位、比赛或其他不允许外部辅助的场合使用实时分析。请在对局结束后再分享记录，分享前移除玩家信息。对局种子可能还原发牌顺序。
+
+研究原型使用 `activeTab` 和 `scripting` 按需读取当前页面的可见信息。模型推理和文件解析在本机完成，对手的预留牌仅按层级估计。
 
 </details>
 
 ## English
 
-Splendor Studio is an independent practice and review tool for classic two-player Splendor. Six open models run locally.
+Splendor Studio is a source code project for studying classic two-player Splendor through model comparison and post-game review. The screenshots show local replay examples. Search percentages measure visit shares, not win probabilities.
 
-- **[Chrome / Edge extension](https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio.zip)** · Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable **Developer mode**, then choose **Load unpacked** and select the folder containing `manifest.json`. On a BGA practice table where outside help is allowed, click the green S at the start of play. The read-only panel shows search visit shares. Close it to stop reading.
-- **[Portable edition](https://github.com/fanjch7/Splendor-Studio/releases/latest/download/splendor-studio-portable.zip)** · Extract the ZIP, open **Splendor-Studio.html** in desktop Chrome or Edge and select **EN**. Drag in **example.json**, click **Review game** and select an orange marker to explore an alternative move.
+To support fair play, this repository does not distribute ready-to-use extensions or portable builds. For offline practice or research inquiries, [contact the author](https://github.com/fanjch7/Splendor-Studio/issues/new). Issues are public. Please keep personal contact details private.
 
 ## 开源与致谢
 
-[构建与验证](docs/BUILD.md) · [存档格式](docs/FORMATS.md) · [开发路线](ROADMAP.md) · [MIT License](LICENSE)
+[实现与验证](docs/BUILD.md) · [存档格式](docs/FORMATS.md) · [开发路线](ROADMAP.md) · [MIT License](LICENSE)
 
 Thanks to [SplendoRust](https://github.com/paytonjjones/splendorust/tree/1828507b8d2f0e02bc03d102b9c6d29a54fa8d57), [DinoBoard](https://github.com/Dino-Board/DinoBoard/tree/b81d14aa7feed2f036d66c847831a20386504912), [Splendor-Puffer](https://github.com/Oswfrans/splendor-puffer/tree/1a03a24a8ef6c0658b6d6c8acf843657cae17539), [domdomegg/splendor](https://github.com/domdomegg/splendor/tree/426fa50e06fe99b40620131ca962f418824bb73a), [arrayvec](https://github.com/bluss/arrayvec) and [ONNX Runtime Web](https://github.com/microsoft/onnxruntime/tree/v1.20.1). This project's code is MIT licensed. Bundled components retain their own licenses and notices. Independent project, unaffiliated with the game publisher or upstream authors.

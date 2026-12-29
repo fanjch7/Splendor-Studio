@@ -1,24 +1,10 @@
-# Building and verifying Splendor Studio
+# Splendor Studio implementation and verification
 
-For normal use, download one of the two [release ZIP files](https://github.com/fanjch7/Splendor-Studio/releases/latest). The build below is for contributors. Run from the repository root in a fresh Python environment with Git, npm, Node.js 22.12 or newer, and recent stable Rust with edition 2024 support. Python 3.10 or 3.11 is recommended. On Windows, the Rust host toolchain may require Visual Studio C++ build tools. Build dependencies and pinned model downloads require network access.
+This document describes the research environment and validation methods. The repository shares source code and examples. For offline evaluation inquiries, [contact the author](https://github.com/fanjch7/Splendor-Studio/issues/new).
 
-```sh
-python -m pip install torch==2.3.0 numpy==1.24.4 onnx==1.16.1 protobuf==4.25.5
-rustup target add wasm32-unknown-unknown
-python build.py
-python tests/packages.py
-node tests/rules.mjs
-node tests/coach.mjs
-```
+## Research environment
 
-On macOS, use the Python command provided by your virtual environment. `build.py` installs the pinned JavaScript tools under `.cache` using `tooling/package-lock.json`. Rust dependencies are locked in `bridge/Cargo.lock`. Generated models, build caches and ZIPs are excluded from Git.
-
-| Output | Contents |
-| --- | --- |
-| `extension/` | Unpacked Manifest V3 extension |
-| `dist/portable/Splendor-Studio.html` | Local page with embedded worker, WASM and models |
-| `splendor-studio.zip` | Unpacked-extension distribution |
-| `splendor-studio-portable.zip` | Portable distribution, including licenses, starter guide and example |
+The reference environment uses Python 3.10 or 3.11, PyTorch 2.3.0, NumPy 1.24.4, ONNX 1.16.1, protobuf 4.25.5, Node.js 22.12 or newer and Rust with edition 2024 support. JavaScript and Rust dependencies are recorded in `tooling/package-lock.json` and `bridge/Cargo.lock`. Generated model files, binary packages and build caches are excluded from Git.
 
 ### App icons
 
